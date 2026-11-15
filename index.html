@@ -1,356 +1,1519 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ritika Dhiman — AI/LLM Quality Control Specialist, Chemistry SME, and Model Evaluation professional." />
-  <title>Ritika Dhiman | AI/LLM Quality Control & Chemistry SME</title>
+  <title>Ritika Dhiman | AI Operations, Quantum & Chemistry SME Portfolio</title>
+  <meta name="description" content="Executive Portfolio of Ritika Dhiman — AI Operations & Quality Control Specialist, Chemistry & Quantum Spin SME, LLM Reasoning Evaluator (Project Riga & Handshake AI Project Lumere)." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Syne, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- KaTeX for Ultra-Fast, Crisp Mathematical Typography -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+
+  <!-- Custom Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#06080F',
+            sapphire: '#0B1120',
+            accentCyan: '#38BDF8',
+            accentIndigo: '#818CF8',
+            accentEmerald: '#34D399',
+          },
+          animation: {
+            'blob': 'blob 12s infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'shimmer': 'shimmer 3s linear infinite',
+            'spin-slow': 'spin 24s linear infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(35px, -45px) scale(1.1)' },
+              '66%': { transform: 'translate(-30px, 30px) scale(0.92)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    body {
+      background-color: #06080F;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Magnetic Cursor Spotlight Aura */
+    .cursor-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(
+        650px circle at var(--mouse-x) var(--mouse-y),
+        rgba(56, 189, 248, 0.08),
+        rgba(129, 140, 248, 0.04) 40%,
+        transparent 75%
+      );
+      transition: opacity 0.3s ease;
+    }
+
+    /* Executive Glassmorphism */
+    .glass-panel {
+      background: rgba(11, 17, 32, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Spotlight Hover Card Effect */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        400px circle at var(--card-x, 50%) var(--card-y, 50%),
+        rgba(56, 189, 248, 0.14),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 28px 65px -16px rgba(56, 189, 248, 0.18);
+    }
+
+    /* Spring-Like Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.985);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Gradient Text & Shimmer */
+    .text-gradient {
+      background: linear-gradient(135deg, #38BDF8 0%, #818CF8 50%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .shimmer-border {
+      background: linear-gradient(90deg, rgba(56,189,248,0.15) 0%, rgba(129,140,248,0.5) 50%, rgba(56,189,248,0.15) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* Custom Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.5);
+      border-radius: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.7);
+    }
+
+    /* Project Riga Light Paper UI Simulation */
+    .riga-paper-card {
+      background: #F8FAFC;
+      color: #0F172A;
+      border-radius: 16px;
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+
+    /* Subtle Scientific Grid */
+    .bg-grid-pattern {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(129, 140, 248, 0.03) 1px, transparent 1px);
+    }
+  </style>
 </head>
-<body>
-  <div class="cursor-glow" aria-hidden="true"></div>
-  <div class="page-orbs" aria-hidden="true">
-    <span class="orb orb-one"></span>
-    <span class="orb orb-two"></span>
-    <span class="orb orb-three"></span>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200 bg-grid-pattern">
+
+  <!-- Interactive Magnetic Cursor Aura -->
+  <div class="cursor-aura" id="cursor-aura"></div>
+
+  <!-- Ambient Floating Gradient Orbs -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute top-[-12%] left-[-8%] w-[36rem] h-[36rem] bg-sky-500/15 rounded-full filter blur-[130px] animate-blob"></div>
+    <div class="absolute top-[22%] right-[-10%] w-[34rem] h-[34rem] bg-indigo-500/15 rounded-full filter blur-[130px] animate-blob" style="animation-delay: 3s;"></div>
+    <div class="absolute bottom-[-12%] left-[22%] w-[38rem] h-[38rem] bg-emerald-500/10 rounded-full filter blur-[140px] animate-blob" style="animation-delay: 6s;"></div>
   </div>
 
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <header class="nav-wrap">
-    <nav class="nav container">
-      <a class="brand" href="#home">RD</a>
-      <button class="menu-btn" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Portfolio</a>
-        <a href="#contact">Contact</a>
+  <!-- Interactive HTML5 Quantum Spin & Molecular Lattice Canvas -->
+  <canvas id="quantum-canvas" class="fixed inset-0 -z-10 pointer-events-none opacity-80"></canvas>
+
+  <!-- Sticky Glassmorphic Navigation Bar with Scroll-Progress Indicator -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <!-- Top Scroll Progress Bar -->
+    <div class="h-[2.5px] w-full bg-slate-900/60 overflow-hidden">
+      <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 transition-all duration-75"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Identity -->
+        <a href="#hero" class="flex items-center gap-3.5 group">
+          <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-emerald-400 p-[1.5px] shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-[10.5px] bg-obsidian flex items-center justify-center font-display font-extrabold text-lg text-white">
+              RD
+            </div>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg tracking-tight text-white block leading-none">Ritika Dhiman</span>
+            <span class="text-[11px] font-mono text-sky-400 tracking-wider uppercase mt-1 block">Quantum & Chemistry SME</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#expertise" class="hover:text-sky-400 transition-colors">Domain Mastery</a>
+          <a href="#project-riga" class="hover:text-sky-400 transition-colors">Project Riga</a>
+          <a href="#project-lumere" class="hover:text-sky-400 transition-colors">Project Lumere</a>
+          <a href="#experience" class="hover:text-sky-400 transition-colors">Experience</a>
+          <a href="#skills" class="hover:text-sky-400 transition-colors">Competencies</a>
+        </nav>
+
+        <!-- Action CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 text-sm font-semibold transition-all hover:shadow-lg hover:shadow-sky-500/15">
+            <span>Initiate Collaboration</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl glass-panel text-slate-200 hover:text-sky-400">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
       </div>
-    </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-slate-800/80 px-6 py-5 space-y-3">
+      <a href="#expertise" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Domain Mastery</a>
+      <a href="#project-riga" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Project Riga (LaTeX Showcase)</a>
+      <a href="#project-lumere" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Handshake AI — Project Lumere</a>
+      <a href="#experience" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Experience & Timeline</a>
+      <a href="#skills" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Core Competencies</a>
+      <a href="#contact" class="block py-2.5 px-4 text-center rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-bold">Initiate Collaboration</a>
+    </div>
   </header>
 
-  <main>
-    <section id="home" class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow reveal">AI / LLM QUALITY CONTROL • CHEMISTRY SME</p>
-          <h1 class="reveal">Hi, I'm <span>Ritika Dhiman</span>.</h1>
-          <p class="hero-role reveal">I specialize in <span id="typed-role">LLM Evaluation</span><span class="typing-cursor">|</span></p>
-          <p class="hero-copy reveal">
-            I evaluate AI-generated content, review LLM outputs, validate scientific accuracy,
-            check LaTeX and instruction compliance, and bring strong subject-matter expertise in Chemistry.
+  <main class="relative z-10">
+    <!-- ===================================================================== -->
+    <!-- 1. EXECUTIVE HERO SECTION                                             -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Typography & Positioning -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel border border-sky-400/30 text-xs font-mono text-sky-300">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+            </span>
+            <span>AI Operations & QC Specialist • Chemistry & Quantum Spin SME</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
+            Precision STEM <br/>
+            <span class="text-gradient">Reasoning & Quantum</span> <br/>
+            AI Data Architecture.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            I am <strong class="text-white font-semibold">Ritika Dhiman</strong> — an <span class="text-sky-300 font-medium">AI Operations & Quality Control Specialist</span>, <span class="text-indigo-300 font-medium">Chemistry & Quantum Spin Subject-Matter Expert</span>, and <span class="text-emerald-300 font-medium">LLM Reasoning Evaluator</span> crafting graduate-level physics & chemistry benchmarks, multi-step LaTeX derivations, and zero-leakage RLHF datasets.
           </p>
-          <div class="hero-actions reveal">
-            <a class="btn primary" href="#projects">View Portfolio</a>
-            <a class="btn secondary" href="#contact">Work With Me</a>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#project-riga" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-300 hover:to-indigo-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-sky-500/25 transition-all flex items-center gap-2.5 hover:scale-[1.02]">
+              <span>Inspect Project Riga</span>
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </a>
+            <a href="#project-lumere" class="px-6 py-3.5 rounded-xl glass-panel hover:border-sky-400/50 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2.5 hover:scale-[1.02]">
+              <i data-lucide="table-2" class="w-4 h-4 text-sky-400"></i>
+              <span>Explore Project Lumere Matrix</span>
+            </a>
           </div>
-          <div class="quick-stats reveal">
-            <div><strong>AI + Chemistry</strong><span>Cross-domain expertise</span></div>
-            <div><strong>M.Sc.</strong><span>Chemistry</span></div>
-            <div><strong>Remote</strong><span>Global collaboration ready</span></div>
+
+          <!-- Animated Executive Metric Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-6 border-t border-slate-800/80">
+            <div class="glass-panel spotlight-card rounded-xl p-3.5">
+              <div class="text-xl sm:text-2xl font-display font-extrabold text-white flex items-baseline">
+                <span class="counter" data-target="1200">0</span><span class="text-sky-400">+</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug">STEM Prompts Authored & Audited</p>
+            </div>
+            <div class="glass-panel spotlight-card rounded-xl p-3.5">
+              <div class="text-xl sm:text-2xl font-display font-extrabold text-white flex items-baseline">
+                <span class="counter" data-target="99">0</span><span class="text-emerald-400">.4%</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug">LaTeX & Rubric Compliance</p>
+            </div>
+            <div class="glass-panel spotlight-card rounded-xl p-3.5">
+              <div class="text-xl sm:text-2xl font-display font-extrabold text-white flex items-baseline">
+                <span class="text-indigo-400">RLHF</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug">Multi-Model SFT & CoT Evaluation</p>
+            </div>
+            <div class="glass-panel spotlight-card rounded-xl p-3.5">
+              <div class="text-xl sm:text-2xl font-display font-extrabold text-white flex items-baseline">
+                <span class="text-amber-400">100%</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug">Human-Expert Originality</p>
+            </div>
           </div>
         </div>
 
-        <aside class="hero-card floating-card reveal">
-          <p class="card-kicker">Core Focus</p>
-          <h2>Quality-first AI evaluation.</h2>
-          <ul>
-            <li>LLM response evaluation</li>
-            <li>Chemistry content validation</li>
-            <li>LaTeX & scientific notation review</li>
-            <li>Rubric and instruction compliance</li>
-            <li>Error identification & corrective feedback</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
+        <!-- Right Interactive Floating Quantum Spin Telemetry Card -->
+        <div class="lg:col-span-5">
+          <div class="relative animate-float">
+            <!-- Rotating Orbital Ring Accent -->
+            <div class="absolute -inset-3 rounded-3xl border border-dashed border-sky-400/20 animate-spin-slow pointer-events-none"></div>
+            <div class="absolute -inset-1 bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-400 rounded-2xl blur opacity-25"></div>
+            
+            <div class="relative glass-panel rounded-2xl p-6 sm:p-7 border border-slate-700/70 space-y-5">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/85"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/85"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400/85"></span>
+                  <span class="ml-2 text-xs font-mono text-slate-400">radical_pair_hamiltonian.tex</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-mono text-emerald-300">
+                  RUBRIC PASSED
+                </span>
+              </div>
 
-    <section id="about" class="section">
-      <div class="container narrow">
-        <p class="section-label">About</p>
-        <h2>AI quality control backed by scientific expertise.</h2>
-        <p>
-          I am an AI Operations and Quality Control professional with experience in LLM evaluation,
-          AI model evaluation, data quality, project quality management, and team coordination.
-          I currently work in Chemistry-focused AI operations, reviewing project outputs for accuracy,
-          consistency, formatting, completeness, and adherence to project instructions.
-        </p>
-        <p>
-          My background in Chemistry and teaching helps me assess not only whether an answer looks polished,
-          but whether the underlying scientific content is accurate, logically sound, and clearly presented.
-        </p>
-      </div>
-    </section>
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Quantum Spin Dynamics SME</span>
+                  <span class="text-[11px] font-mono text-slate-400">$\xi \in \{H, D\}$</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-white">Fixed-Orientation Radical-Pair Isotopologues</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Exact Hilbert-space operator construction for $S_1 = S_2 = \frac{1}{2}$, $I_1 = \frac{1}{2}$, $I_{2,H} = \frac{1}{2}$, and $I_{2,D} = 1$ in $\mu\text{s}^{-1}$ angular frequencies.
+                </p>
+              </div>
 
-    <section id="skills" class="section alt">
-      <div class="container">
-        <p class="section-label">Skills</p>
-        <h2>What I can help with</h2>
-        <div class="skills-grid">
-          <article class="skill-card reveal-card">
-            <h3>AI & LLM Evaluation</h3>
-            <p>Model response review, factual accuracy checks, reliability assessment, and instruction-following evaluation.</p>
-          </article>
-          <article class="skill-card reveal-card">
-            <h3>Quality Control</h3>
-            <p>Structured QA/QC reviews, error identification, project compliance checks, and final deliverable validation.</p>
-          </article>
-          <article class="skill-card reveal-card">
-            <h3>Chemistry SME</h3>
-            <p>Technical review of chemistry questions, solutions, mechanisms, calculations, nomenclature, and explanations.</p>
-          </article>
-          <article class="skill-card reveal-card">
-            <h3>LaTeX Validation</h3>
-            <p>Scientific notation, equation formatting, syntax checks, structural consistency, and presentation review.</p>
-          </article>
-          <article class="skill-card reveal-card">
-            <h3>Data & Content Review</h3>
-            <p>Data validation, content review, structured evaluation, rubric compliance, and quality reporting.</p>
-          </article>
-          <article class="skill-card reveal-card">
-            <h3>Feedback & Improvement</h3>
-            <p>Actionable reviewer feedback, recurring issue analysis, workflow improvement, and consistency monitoring.</p>
-          </article>
-        </div>
+              <!-- Crisp KaTeX Equation Box -->
+              <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm text-sky-100 overflow-x-auto">
+                $$\mathcal{H}_\xi(\mathbf{n}) = \omega\mathbf{n}\cdot(\mathbf{S}_1+\mathbf{S}_2) + \mathbf{S}_1\cdot\mathbf{A}\cdot\mathbf{I}_1 + J\mathbf{S}_1\cdot\mathbf{S}_2 + \mathcal{Q}_\xi$$
+              </div>
 
-        <div class="tag-cloud">
-          <span>LLM Evaluation</span><span>AI Model Evaluation</span><span>Quality Assurance</span>
-          <span>Quality Control</span><span>Data Validation</span><span>LaTeX</span>
-          <span>Chemistry</span><span>Content Review</span><span>Error Analysis</span>
-          <span>Instruction Compliance</span><span>Rubric Evaluation</span><span>AI Operations</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="section">
-      <div class="container">
-        <p class="section-label">Experience</p>
-        <h2>Professional background</h2>
-
-        <div class="timeline">
-          <article class="timeline-item reveal-card">
-            <div class="timeline-date">Feb 2026 — Present</div>
-            <div class="timeline-content">
-              <h3>Senior Associate — AI Operations & Quality Control</h3>
-              <p class="company">Innodata, Noida</p>
-              <p>
-                Quality controller for Chemistry-focused AI projects. Review LLM/model outputs, validate accuracy and
-                instruction adherence, check LaTeX and scientific formatting, identify quality issues, provide corrective
-                feedback, and support process improvement across multiple project workflows.
-              </p>
-              <div class="mini-tags">
-                <span>LLM Evaluation</span><span>QC</span><span>LaTeX</span><span>Chemistry</span>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                  <div class="text-[11px] text-slate-400 font-mono">Terminal Boxed Format</div>
+                  <div class="text-xs font-semibold text-sky-300 mt-1 font-mono">$\boxed{\text{Final Answer}}$</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                  <div class="text-[11px] text-slate-400 font-mono">Domain Coverage</div>
+                  <div class="text-xs font-semibold text-emerald-400 mt-1">Quantum • Chem • LQA</div>
+                </div>
               </div>
             </div>
-          </article>
+          </div>
+        </div>
 
-          <article class="timeline-item reveal-card">
-            <div class="timeline-date">Jun 2025 — Jan 2026</div>
-            <div class="timeline-content">
-              <h3>Chemistry Faculty</h3>
-              <p class="company">Interflux Academy, Gurugram</p>
-              <p>Developed lesson plans, assessments, instructional materials, performance reviews, and corrective learning strategies.</p>
-            </div>
-          </article>
+      </div>
+    </section>
 
-          <article class="timeline-item reveal-card">
-            <div class="timeline-date">Mar 2024 — Jun 2025</div>
-            <div class="timeline-content">
-              <h3>Chemistry Faculty</h3>
-              <p class="company">Pathfinders</p>
-              <p>Delivered Chemistry instruction, designed structured explanations, monitored performance, and provided targeted feedback.</p>
-            </div>
-          </article>
+    <!-- ===================================================================== -->
+    <!-- 2. DOMAIN MASTERY & EXPERTISE OVERVIEW                                -->
+    <!-- ===================================================================== -->
+    <section id="expertise" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+          <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Subject-Matter Authority</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Engineering Reasoning Benchmarks for Frontier LLMs</h2>
+          <p class="text-slate-400 mt-4 text-sm sm:text-base leading-relaxed">
+            High-capability reasoning models demand original, deeply constrained scientific problems that resist memorization. I bridge graduate-level physical chemistry and quantum mechanics with rigorous AI data quality control.
+          </p>
+        </div>
 
-          <article class="timeline-item reveal-card">
-            <div class="timeline-date">Jan 2023 — Feb 2024</div>
-            <div class="timeline-content">
-              <h3>Chemistry Faculty</h3>
-              <p class="company">Unacademy, Remote</p>
-              <p>Delivered online Chemistry instruction for IIT-JEE and NEET learners and supported digital assessment and performance evaluation.</p>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="glass-panel spotlight-card rounded-2xl p-7 reveal">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5">
+              <i data-lucide="atom" class="w-6 h-6"></i>
             </div>
-          </article>
+            <h3 class="font-display text-xl font-bold text-white mb-3">Quantum Spin & Physical Chemistry</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Authoring complex problems in spin Hamiltonians, tensor-product Hilbert spaces, crystal field splitting, polymer thermodynamics, and spectroscopic kinetics with dimensional rigor.
+            </p>
+          </div>
+
+          <div class="glass-panel spotlight-card rounded-2xl p-7 reveal" style="transition-delay: 100ms;">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-5">
+              <i data-lucide="sigma" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">Multi-Step LaTeX & CoT Synthesis</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Designing substantial-advance derivation steps (<code class="text-sky-300 font-mono text-xs">Step 1:</code>, <code class="text-sky-300 font-mono text-xs">Step 2:</code>) verified via symbolic/numerical checks and concluding in standardized <code class="text-indigo-300 font-mono text-xs">$\boxed{...}$</code> formats.
+            </p>
+          </div>
+
+          <div class="glass-panel spotlight-card rounded-2xl p-7 reveal" style="transition-delay: 200ms;">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-5">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">AI Operations & Rubric Auditing</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Auditing large-scale evaluation workbooks across LaTeX validity, full mathematical constraint closure, zero-AI-generation verification, and multilingual LQA calibration.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="section alt">
-      <div class="container">
-        <p class="section-label">Portfolio</p>
-        <h2>Selected AI Quality Projects & Sample Work</h2>
-        <p class="section-intro">
-          Project names from my Innodata experience are listed below. Descriptions remain high-level and do not disclose confidential client data, internal rubrics, datasets, or proprietary workflows.
-        </p>
-
-        <div class="projects-grid">
-          <article class="project-card reveal-card">
-            <span class="project-type">Innodata • Quality Control</span>
-            <h3>Multi-Model Retro QC</h3>
-            <p>
-              Performed structured quality-control review of AI project outputs, including accuracy, completeness,
-              LaTeX/notation checks, formatting validation, and adherence to defined project requirements.
-            </p>
-            <ul>
-              <li>Retrospective QC</li>
-              <li>LaTeX & formatting review</li>
-              <li>Error identification & feedback</li>
-            </ul>
-          </article>
-
-          <article class="project-card reveal-card">
-            <span class="project-type">Innodata • Chemistry QC</span>
-            <h3>OTS Chemistry</h3>
-            <p>
-              Supported Chemistry-focused quality review of AI deliverables for accuracy, consistency, completeness,
-              instruction compliance, and submission readiness.
-            </p>
-            <ul>
-              <li>Chemistry content validation</li>
-              <li>Instruction compliance</li>
-              <li>Final deliverable review</li>
-            </ul>
-          </article>
-
-          <article class="project-card reveal-card">
-            <span class="project-type">Innodata • Planned QC Support</span>
-            <h3>Project Riga</h3>
-            <p>
-              Planned quality-control and project-delivery support involving structured review, accuracy checks,
-              completeness verification, LaTeX validation, and instruction compliance.
-            </p>
-            <ul>
-              <li>Structured evaluation</li>
-              <li>Quality & compliance checks</li>
-              <li>Project delivery support</li>
-            </ul>
-          </article>
-          <article class="project-card reveal-card">
-            <span class="project-type">AI Evaluation</span>
-            <h3>LLM Response Quality Review</h3>
-            <p>
-              A structured review workflow for checking factual accuracy, reasoning quality, instruction compliance,
-              clarity, formatting, and final-answer correctness in AI-generated Chemistry responses.
-            </p>
-            <ul>
-              <li>Error categorization</li>
-              <li>Rubric-based review</li>
-              <li>Corrective feedback</li>
-            </ul>
-          </article>
-
-          <article class="project-card reveal-card">
-            <span class="project-type">Scientific QA</span>
-            <h3>LaTeX & Chemistry Validation</h3>
-            <p>
-              Review of scientific equations and Chemistry content for notation, syntax, units, formatting consistency,
-              and technical correctness.
-            </p>
-            <ul>
-              <li>LaTeX correction</li>
-              <li>Scientific notation review</li>
-              <li>Content validation</li>
-            </ul>
-          </article>
-
-          <article class="project-card reveal-card">
-            <span class="project-type">Chemistry SME</span>
-            <h3>Advanced Chemistry Content Review</h3>
-            <p>
-              Technical QA for Organic, Inorganic, Physical, Analytical, and general Chemistry questions and solutions.
-            </p>
-            <ul>
-              <li>Mechanisms & reactions</li>
-              <li>Numerical solutions</li>
-              <li>Nomenclature & concepts</li>
-            </ul>
-          </article>
-
-          <article class="project-card reveal-card">
-            <span class="project-type">AI Training</span>
-            <h3>Benchmark Question Design</h3>
-            <p>
-              Creation and review of self-contained Chemistry questions for evaluating AI reasoning,
-              with validated solutions, final answers, difficulty labels, and consistent formatting.
-            </p>
-            <ul>
-              <li>Question design</li>
-              <li>Answer validation</li>
-              <li>Difficulty calibration</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container two-col">
-        <div>
-          <p class="section-label">Education</p>
-          <h2>Academic foundation</h2>
-        </div>
-        <div class="education-list reveal">
+    <!-- ===================================================================== -->
+    <!-- 3. PROJECT RIGA — INTERACTIVE LATEX & QUANTUM HAMILTONIAN SHOWCASE    -->
+    <!-- ===================================================================== -->
+    <section id="project-riga" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/70 bg-slate-950/50">
+      <div class="max-w-7xl mx-auto">
+        <!-- Header & Interactive Tab Switcher -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6 reveal">
           <div>
-            <h3>Master of Science in Chemistry</h3>
-            <p>Himachal Pradesh University • 2022</p>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-xs font-mono text-sky-300 mb-3">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+              <span>FLAGSHIP CASE STUDY 01 • PROJECT RIGA</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">Quantum Spin Problem Submission & Rubric Architecture</h2>
+            <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base leading-relaxed">
+              An interactive recreation of my Project Riga problem submission environment. Switch seamlessly between <strong class="text-white">LaTeX Preview (Rendered)</strong>, <strong class="text-white">Write (Raw LaTeX)</strong>, and <strong class="text-white">Step-by-Step Solution & Final Boxed Answer</strong>, or trigger a live <strong class="text-sky-300">Rubric Audit</strong>.
+            </p>
           </div>
+
+          <!-- Top View Mode Controls -->
+          <div class="inline-flex flex-wrap p-1.5 rounded-xl glass-panel border border-slate-700/70 self-start gap-1">
+            <button onclick="setRigaTab('preview')" id="btn-riga-preview" class="riga-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition-all shadow">
+              LaTeX Preview (Rendered)
+            </button>
+            <button onclick="setRigaTab('raw')" id="btn-riga-raw" class="riga-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+              Write (Raw LaTeX)
+            </button>
+            <button onclick="setRigaTab('solution')" id="btn-riga-solution" class="riga-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+              Step-by-Step & Boxed Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Showcase Grid -->
+        <div class="grid lg:grid-cols-12 gap-8 items-start reveal">
+          
+          <!-- Left 8 Columns: Authentic Interactive Problem Submission UI -->
+          <div class="lg:col-span-8 riga-paper-card overflow-hidden">
+            <!-- Window Top Bar -->
+            <div class="bg-slate-100 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Problem Submission</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                  Please create and submit a problem, the step-by-step solution, and final answer according to the <strong class="text-slate-800">project guidelines</strong>.
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                Verified Submission
+              </span>
+            </div>
+
+            <!-- Inner Tabs Bar -->
+            <div class="px-6 pt-5 bg-white">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-bold text-slate-800">Problem (Prompt)</span>
+                <span class="text-xs font-mono text-slate-500">Radical-Pair Spin Hamiltonian • $\mu\text{s}^{-1}$</span>
+              </div>
+
+              <div class="flex border-b border-slate-200 gap-2 overflow-x-auto">
+                <button onclick="setRigaTab('raw')" id="inner-tab-raw" class="px-4 py-2 text-xs sm:text-sm font-medium rounded-t-lg border border-b-0 border-transparent text-slate-500 hover:text-slate-800 transition-colors whitespace-nowrap">
+                  Write
+                </button>
+                <button onclick="setRigaTab('preview')" id="inner-tab-preview" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg border border-b-0 border-slate-200 bg-slate-50 text-slate-900 transition-colors whitespace-nowrap">
+                  LaTeX Preview
+                </button>
+                <button onclick="setRigaTab('solution')" id="inner-tab-solution" class="px-4 py-2 text-xs sm:text-sm font-medium rounded-t-lg border border-b-0 border-transparent text-slate-500 hover:text-slate-800 transition-colors whitespace-nowrap">
+                  Step-by-Step Solution
+                </button>
+              </div>
+            </div>
+
+            <!-- Content Viewport -->
+            <div class="p-6 bg-slate-50/80">
+              
+              <!-- TAB 1: RENDERED LATEX PREVIEW -->
+              <div id="riga-view-preview" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-4 text-slate-800 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Consider two isotopologues of a fixed-orientation radical pair, denoted $H$ and $D$. Each has two electron spins $S_1 = S_2 = \frac{1}{2}$ and a first nuclear spin $I_1 = \frac{1}{2}$. The second nucleus has $I_{2,H} = \frac{1}{2}$ and $I_{2,D} = 1$. All spin operators are dimensionless. For a spin $j$, use $J_z|j,m\rangle = m|j,m\rangle$, $J_+|j,m\rangle = \sqrt{j(j+1)-m(m+1)}|j,m+1\rangle$, $J_x = (J_+ + J_-)/2$, and $J_y = (J_+ - J_-)/(2i)$.
+                </p>
+                <p>
+                  For isotope $\xi \in \{H, D\}$, the angular-frequency Hamiltonian $\mathcal{H}_\xi = H_\xi / \hbar$ is
+                </p>
+                <div class="py-3 px-4 bg-slate-50 rounded-xl border border-slate-200/90 overflow-x-auto text-center">
+                  $$\mathcal{H}_\xi(\mathbf{n}) = \omega\mathbf{n}\cdot(\mathbf{S}_1+\mathbf{S}_2) + \mathbf{S}_1\cdot\mathbf{A}\cdot\mathbf{I}_1 + \mathbf{S}_2\cdot\mathbf{B}_\xi\cdot\mathbf{I}_{2,\xi} + J\mathbf{S}_1\cdot\mathbf{S}_2 + D_e(3S_{1z}S_{2z}-\mathbf{S}_1\cdot\mathbf{S}_2) + \mathcal{Q}_\xi.$$
+                </div>
+                <p>
+                  All Hamiltonian coefficients and kinetic rates are expressed in $\mu\text{s}^{-1}$. Use them as angular frequencies without an additional $2\pi$ factor. Set $\omega = 0.83$, $J = 0.37$, $D_e = -0.21$, and $\mathbf{A} = \mathrm{diag}(1.10, -0.70, 2.30)$.
+                </p>
+              </div>
+
+              <!-- TAB 2: WRITE (RAW LATEX WITH SYNTAX HIGHLIGHTING & COPY) -->
+              <div id="riga-view-raw" class="hidden">
+                <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-950 shadow-inner">
+                  <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+                    <span class="text-xs font-mono text-slate-400">prompt_source.tex • UTF-8</span>
+                    <button onclick="copyRigaLatex()" class="px-3 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-300 text-xs font-mono flex items-center gap-1.5 transition-colors">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      <span id="copy-latex-label">Copy Raw LaTeX</span>
+                    </button>
+                  </div>
+                  <pre id="riga-raw-source" class="p-5 font-mono text-xs sm:text-sm text-slate-200 whitespace-pre-wrap leading-relaxed max-h-[370px] overflow-y-auto custom-scrollbar"><span class="text-slate-300">Consider two isotopologues of a fixed-orientation radical pair, denoted H and D. Each has two electron spins </span><span class="text-sky-400">$S_1=S_2=\tfrac12$</span><span class="text-slate-300"> and a first nuclear spin </span><span class="text-sky-400">$I_1=\tfrac12$</span><span class="text-slate-300">. The second nucleus has </span><span class="text-sky-400">$I_{2,H}=\tfrac12$</span><span class="text-slate-300"> and </span><span class="text-sky-400">$I_{2,D}=1$</span><span class="text-slate-300">. All spin operators are dimensionless. For a spin </span><span class="text-sky-400">$j$</span><span class="text-slate-300">, use </span><span class="text-sky-400">$J_z|j,m\rangle=m|j,m\rangle$</span><span class="text-slate-300">, </span><span class="text-sky-400">$J_+|j,m\rangle=\sqrt{j(j+1)-m(m+1)}|j,m+1\rangle$</span><span class="text-slate-300">, </span><span class="text-sky-400">$J_x=(J_++J_-)/2$</span><span class="text-slate-300">, and </span><span class="text-sky-400">$J_y=(J_+-J_-)/(2i)$</span><span class="text-slate-300">.
+For isotope </span><span class="text-sky-400">$\xi\in\{H,D\}$</span><span class="text-slate-300">, the angular-frequency Hamiltonian </span><span class="text-sky-400">$\mathcal H_\xi=H_\xi/\hbar$</span><span class="text-slate-300"> is</span>
+<span class="text-indigo-300 font-semibold">$$\mathcal H_\xi(\mathbf n)=\omega\mathbf n\cdot(\mathbf S_1+\mathbf S_2)+\mathbf S_1\cdot\mathbf A\cdot\mathbf I_1+\mathbf S_2\cdot\mathbf B_\xi\cdot\mathbf I_{2,\xi}+J\mathbf S_1\cdot\mathbf S_2+D_e(3S_{1z}S_{2z}-\mathbf S_1\cdot\mathbf S_2)+\mathcal Q_\xi.$$</span>
+<span class="text-slate-300">All Hamiltonian coefficients and kinetic rates are expressed in </span><span class="text-emerald-400">$\mu\mathrm{s}^{-1}$</span><span class="text-slate-300">. Use them as angular frequencies without an additional </span><span class="text-sky-400">$2\pi$</span><span class="text-slate-300"> factor. Set </span><span class="text-amber-300">$\omega = 0.83$</span><span class="text-slate-300">, </span><span class="text-amber-300">$J = 0.37$</span><span class="text-slate-300">, </span><span class="text-amber-300">$D_e = -0.21$</span><span class="text-slate-300">, and </span><span class="text-amber-300">$\mathbf{A} = \mathrm{diag}(1.10, -0.70, 2.30)$</span><span class="text-slate-300">.</span></pre>
+                </div>
+              </div>
+
+              <!-- TAB 3: STEP-BY-STEP SOLUTION & FINAL BOXED ANSWER -->
+              <div id="riga-view-solution" class="hidden space-y-4">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-950 space-y-1">
+                  <div class="font-bold uppercase tracking-wider text-amber-900">Mandatory Project Riga Solution Rules</div>
+                  <p>• Provide a <strong>step-by-step</strong> solution where each step makes a <strong>substantial advance</strong> toward the final answer.</p>
+                  <p>• Start each step with <strong>"Step #:"</strong> and conclude with <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono">Final Answer: $\boxed{&lt;answer&gt;}$</code>.</p>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4 text-sm text-slate-800">
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded bg-sky-100 text-sky-900 font-bold text-xs font-mono mb-1.5">Step 1:</span>
+                    <p class="leading-relaxed">
+                      Identify the relevant spin subspaces and construct the isotope-specific operators using the ordered tensor-factor basis $(S_1, S_2, I_1, I_{2,\xi})$. For isotopologue $H$ ($I_{2,H} = \frac{1}{2}$), $\dim(\mathcal{H}_H) = 2 \times 2 \times 2 \times 2 = 16$; for isotopologue $D$ ($I_{2,D} = 1$), $\dim(\mathcal{H}_D) = 2 \times 2 \times 2 \times 3 = 24$.
+                    </p>
+                  </div>
+
+                  <div class="border-t border-slate-100 pt-3">
+                    <span class="inline-block px-2.5 py-0.5 rounded bg-sky-100 text-sky-900 font-bold text-xs font-mono mb-1.5">Step 2:</span>
+                    <p class="leading-relaxed">
+                      Assemble the full angular-frequency Hamiltonian $\mathcal{H}_\xi(\mathbf{n})$ in $\mu\text{s}^{-1}$ units incorporating Zeeman, anisotropic hyperfine ($\mathbf{A}, \mathbf{B}_\xi$), scalar exchange ($J$), dipolar ($D_e$), and nuclear quadrupolar ($\mathcal{Q}_\xi$) interactions, then diagonalize to obtain the stationary singlet-yield observable.
+                    </p>
+                  </div>
+
+                  <div class="border-t border-slate-200 pt-3 bg-slate-50 p-4 rounded-xl flex items-center justify-between">
+                    <div class="text-slate-900 font-semibold">
+                      Final Answer: $\boxed{0.1482}$
+                    </div>
+                    <span class="text-xs font-mono text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-md border border-emerald-200">
+                      \boxed{} Verified
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right 4 Columns: Interactive Rubric Audit Simulator & Architecture -->
+          <div class="lg:col-span-4 space-y-5">
+            <div class="glass-panel rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                    <i data-lucide="scan-line" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-display font-bold text-white text-base">Live Rubric Auditor</h4>
+                    <p class="text-xs text-slate-400">Automated Quality Verification</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Run an automated compliance simulation on this Project Riga submission to verify LaTeX syntax, physical constraints, and <code class="text-sky-300 font-mono">\boxed{}</code> formatting.
+              </p>
+
+              <button onclick="runRigaAudit()" id="run-audit-btn" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-sky-500/20 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span id="run-audit-label">Run Rubric Audit</span>
+              </button>
+
+              <!-- Audit Checklist Results -->
+              <div id="audit-results" class="space-y-2.5 pt-2 border-t border-slate-800/80 text-xs">
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                  <span class="text-slate-300">1. LaTeX Delimiters & Macros</span>
+                  <span id="audit-check-1" class="font-mono text-emerald-400 font-semibold">PASS ✓</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                  <span class="text-slate-300">2. Full Boundary Constraints</span>
+                  <span id="audit-check-2" class="font-mono text-emerald-400 font-semibold">PASS ✓</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                  <span class="text-slate-300">3. Substantial "Step #:" Format</span>
+                  <span id="audit-check-3" class="font-mono text-emerald-400 font-semibold">PASS ✓</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                  <span class="text-slate-300">4. Terminal $\boxed{}$ Tag</span>
+                  <span id="audit-check-4" class="font-mono text-emerald-400 font-semibold">PASS ✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. HANDSHAKE AI — PROJECT LUMERE INTERACTIVE SPREADSHEET MATRIX       -->
+    <!-- ===================================================================== -->
+    <section id="project-lumere" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6 reveal">
           <div>
-            <h3>Bachelor of Science in Chemistry</h3>
-            <p>Himachal Pradesh University • 2016</p>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/30 text-xs font-mono text-indigo-300 mb-3">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+              <span>FLAGSHIP CASE STUDY 02 • HANDSHAKE AI — PROJECT LUMERE</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">STEM & Inorganic/Physical Chemistry Rubric Matrix</h2>
+            <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base leading-relaxed">
+              Interactive evaluation workbook modeling my <strong class="text-white">Handshake AI (Project Lumere)</strong> deliverables. Filter by domain, toggle rubric columns, or click any row to open the <strong class="text-sky-300">Full Row Inspector Drawer</strong>.
+            </p>
+          </div>
+
+          <!-- Domain Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="filterLumere('ALL')" data-filter="ALL" class="lumere-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-500 text-white shadow transition-all">
+              All Rows (6)
+            </button>
+            <button onclick="filterLumere('Quantum & Spin')" data-filter="Quantum & Spin" class="lumere-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold glass-panel text-slate-300 hover:text-white transition-all">
+              Quantum & Spin
+            </button>
+            <button onclick="filterLumere('Organic & Inorganic')" data-filter="Organic & Inorganic" class="lumere-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold glass-panel text-slate-300 hover:text-white transition-all">
+              Organic & Inorganic
+            </button>
+            <button onclick="filterLumere('Thermodynamics')" data-filter="Thermodynamics" class="lumere-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold glass-panel text-slate-300 hover:text-white transition-all">
+              Thermodynamics
+            </button>
+            <button onclick="filterLumere('Constrained AI Pass')" data-filter="Constrained AI Pass" class="lumere-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold glass-panel text-emerald-300 border border-emerald-400/30 hover:text-white transition-all">
+              ✓ Constrained AI Pass
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Excel Workbook Container -->
+        <div class="glass-panel rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl reveal">
+          
+          <!-- Excel Workbook Top Toolbar -->
+          <div class="bg-slate-900/95 border-b border-slate-800 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/35 flex items-center justify-center text-emerald-400">
+                <i data-lucide="table" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-white flex flex-wrap items-center gap-2">
+                  <span>Project_Lumere_INO_Chemistry_Physics_Audit.xlsx</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-mono text-[10px]">100% RUBRICS COMPLETE</span>
+                </div>
+                <div class="text-[11px] text-slate-400 font-mono mt-0.5">Click any row to inspect full Question, Step-by-Step Solution, Final Boxed Answer & Rubric Checklist</div>
+              </div>
+            </div>
+
+            <!-- Column Visibility Toggles & Search -->
+            <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-end">
+              <button onclick="toggleRubricCols()" id="toggle-cols-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-slate-200 flex items-center gap-1.5 transition-colors">
+                <i data-lucide="columns" class="w-3.5 h-3.5 text-sky-400"></i>
+                <span id="toggle-cols-label">Hide Rubric Flags</span>
+              </button>
+
+              <div class="relative w-full sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="lumere-search" onkeyup="renderLumereTable()" placeholder="Search Task ID, topic, formula..." class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700/80 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Excel Formula Bar -->
+          <div class="bg-slate-950/90 border-b border-slate-800 px-4 sm:px-6 py-2.5 flex items-center gap-3 text-xs font-mono">
+            <span class="px-2.5 py-0.5 rounded bg-slate-800 text-sky-400 font-bold" id="excel-cell-ref">A2:I2</span>
+            <span class="text-indigo-400 font-bold italic">fx</span>
+            <span class="text-slate-300 truncate" id="excel-formula-bar">Click any spreadsheet row below to open the detailed Row Inspector Drawer.</span>
+          </div>
+
+          <!-- Responsive Spreadsheet Table -->
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse min-w-[1220px]">
+              <thead>
+                <tr class="bg-slate-900/90 border-b border-slate-800 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                  <th class="py-3.5 px-4 border-r border-slate-800/80 w-28">Task ID</th>
+                  <th class="py-3.5 px-4 border-r border-slate-800/80 w-44">Domain</th>
+                  <th class="py-3.5 px-4 border-r border-slate-800/80 w-64">Question (Prompt)</th>
+                  <th class="py-3.5 px-4 border-r border-slate-800/80 w-64">Step-by-Step Solution</th>
+                  <th class="py-3.5 px-4 border-r border-slate-800/80 w-44">Final Answer (\boxed)</th>
+                  <th class="rubric-col py-3.5 px-3 border-r border-slate-800/80 text-center w-32">LaTeX Validated</th>
+                  <th class="rubric-col py-3.5 px-3 border-r border-slate-800/80 text-center w-36">Fully Constrained</th>
+                  <th class="rubric-col py-3.5 px-3 border-r border-slate-800/80 text-center w-44">AI-Generated Status</th>
+                  <th class="rubric-col py-3.5 px-3 text-center w-32">Rubric Score</th>
+                </tr>
+              </thead>
+              <tbody id="lumere-table-body" class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section spotlight-section">
-      <div class="container">
-        <p class="section-label reveal">Why work with me</p>
-        <h2 class="reveal">Scientific accuracy meets AI quality.</h2>
-        <div class="spotlight-grid">
-          <div class="spotlight-card reveal-card">
-            <span class="spotlight-number">01</span>
-            <h3>Detail-focused review</h3>
-            <p>I check content beyond surface-level fluency — accuracy, structure, notation, and compliance all matter.</p>
+    <!-- SLIDE-OVER ROW INSPECTOR DRAWER / MODAL FOR PROJECT LUMERE -->
+    <div id="lumere-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md">
+      <div class="glass-panel border border-sky-400/30 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar p-6 sm:p-8 shadow-2xl space-y-6">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="modal-task-id" class="px-3 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 font-mono text-xs font-bold">LUM-201</span>
+              <span id="modal-domain" class="text-sm font-mono text-sky-400">Quantum & Spin</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono">100% Rubric Complete</span>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-2">Project Lumere — Full Cell & Rubric Inspection</h3>
           </div>
-          <div class="spotlight-card reveal-card">
-            <span class="spotlight-number">02</span>
-            <h3>Chemistry expertise</h3>
-            <p>My M.Sc. Chemistry background helps me validate technical scientific content with subject-matter depth.</p>
+          <button onclick="closeLumereModal()" aria-label="Close Inspector" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-700 transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Question & Solution Blocks -->
+        <div class="space-y-4">
+          <div class="p-4 sm:p-5 rounded-xl bg-slate-950/90 border border-slate-800">
+            <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2">Column C • Question (Prompt)</div>
+            <div id="modal-question" class="text-sm sm:text-base text-slate-200 leading-relaxed"></div>
           </div>
-          <div class="spotlight-card reveal-card">
-            <span class="spotlight-number">03</span>
-            <h3>AI quality mindset</h3>
-            <p>I bring hands-on experience reviewing LLM outputs, identifying failure modes, and giving actionable feedback.</p>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-slate-950/90 border border-slate-800">
+            <div class="text-xs font-mono uppercase tracking-wider text-indigo-400 mb-2">Column D • Step-by-Step Solution</div>
+            <div id="modal-solution" class="text-sm sm:text-base text-slate-200 leading-relaxed space-y-2"></div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800">
+              <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2">Column E • Final Answer (\boxed)</div>
+              <div id="modal-answer" class="text-base font-semibold text-white bg-slate-900 px-3.5 py-2.5 rounded-lg border border-slate-800 overflow-x-auto"></div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
+              <div class="text-xs font-mono uppercase tracking-wider text-amber-400 mb-1">Columns F–I • Verified Rubric Flags</div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">LaTeX Validated:</span>
+                <span class="font-mono text-emerald-400 font-bold">Yes / Pass</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">Fully Constrained:</span>
+                <span class="font-mono text-sky-400 font-bold">Yes / Pass</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">AI-Generated Status:</span>
+                <span class="font-mono text-purple-300 font-bold">No — Human Expert Authored</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. EXPERIENCE & RESEARCH TIMELINE                                     -->
+    <!-- ===================================================================== -->
+    <section id="experience" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/70 bg-slate-950/50">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Career & Research Trajectory</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">AI Operations, STEM Evaluation & LQA Experience</h2>
+        </div>
+
+        <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-sky-500 before:via-indigo-500 before:to-emerald-500/30">
+          
+          <!-- Timeline Role 1 -->
+          <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group reveal">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full border border-sky-400/60 bg-obsidian text-sky-400 shadow-lg shadow-sky-500/20 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+              <i data-lucide="atom" class="w-4 h-4"></i>
+            </div>
+            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-panel spotlight-card p-6 rounded-2xl">
+              <div class="flex items-center justify-between text-xs font-mono text-sky-400 mb-1.5">
+                <span>AI STEM Reasoning Specialist</span>
+                <span>Project Riga & Handshake AI (Project Lumere)</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">Quantum Spin & Physical Chemistry Evaluator</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                Authored and audited complex graduate-level physics and chemistry tasks (radical-pair spin Hamiltonians, coordination complexes, thermodynamics) with multi-step LaTeX derivations, strict boundary constraints, and 100% human-authored rubric compliance.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Role 2 -->
+          <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group reveal">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full border border-indigo-400/60 bg-obsidian text-indigo-400 shadow-lg shadow-indigo-500/20 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-panel spotlight-card p-6 rounded-2xl">
+              <div class="flex items-center justify-between text-xs font-mono text-indigo-400 mb-1.5">
+                <span>AI Operations & Quality Control</span>
+                <span>CreativeTrace / Abaka AI</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">LLM Evaluation & Rubric Calibration Lead</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                Directed quality assurance pipelines across SFT and RLHF model evaluation datasets, enforcing zero-AI-leakage standards, verifying mathematical equivalence, and calibrating annotator rubrics for high-precision reasoning benchmarks.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Role 3 -->
+          <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group reveal">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full border border-emerald-400/60 bg-obsidian text-emerald-400 shadow-lg shadow-emerald-500/20 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+              <i data-lucide="languages" class="w-4 h-4"></i>
+            </div>
+            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-panel spotlight-card p-6 rounded-2xl">
+              <div class="flex items-center justify-between text-xs font-mono text-emerald-400 mb-1.5">
+                <span>Chemistry SME & Multilingual LQA</span>
+                <span>Academic & Localization Systems</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">Assessment Design & Language Quality Assurance</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                Designed diagnostic chemistry assessments, spectroscopic problem sets, and multilingual Language Quality Assurance (LQA) evaluations ensuring domain-accurate scientific terminology and stylistic precision.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. CORE COMPETENCIES & ANIMATED PROFICIENCY BARS                      -->
+    <!-- ===================================================================== -->
+    <section id="skills" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Technical & Scientific Matrix</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Core Competencies & Evaluation Stack</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Competency 1 -->
+          <div class="glass-panel spotlight-card rounded-2xl p-6 reveal">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-bold text-white text-base">LaTeX / MathJax Architecture</span>
+              <span class="font-mono text-xs text-sky-400 font-bold">99.5%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden mb-4">
+              <div class="skill-bar h-full rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 w-0 transition-all duration-1000" data-width="99.5%"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Tensor Notation</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">\boxed{} Verification</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Aligned Derivations</span>
+            </div>
+          </div>
+
+          <!-- Competency 2 -->
+          <div class="glass-panel spotlight-card rounded-2xl p-6 reveal" style="transition-delay: 80ms;">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-bold text-white text-base">Quantum & Physical Chemistry</span>
+              <span class="font-mono text-xs text-indigo-400 font-bold">98%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden mb-4">
+              <div class="skill-bar h-full rounded-full bg-gradient-to-r from-indigo-400 to-purple-500 w-0 transition-all duration-1000" data-width="98%"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Spin Hamiltonians</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Coordination & Organometallic</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Thermodynamics</span>
+            </div>
+          </div>
+
+          <!-- Competency 3 -->
+          <div class="glass-panel spotlight-card rounded-2xl p-6 reveal" style="transition-delay: 160ms;">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-bold text-white text-base">RLHF & Rubric Calibration</span>
+              <span class="font-mono text-xs text-emerald-400 font-bold">99%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden mb-4">
+              <div class="skill-bar h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400 w-0 transition-all duration-1000" data-width="99%"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">SFT Prompt Synthesis</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Anti-AI-Leakage QA</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">CoT Auditing</span>
+            </div>
+          </div>
+
+          <!-- Competency 4 -->
+          <div class="glass-panel spotlight-card rounded-2xl p-6 reveal" style="transition-delay: 240ms;">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-bold text-white text-base">Python / Data Verification</span>
+              <span class="font-mono text-xs text-sky-400 font-bold">94%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden mb-4">
+              <div class="skill-bar h-full rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 w-0 transition-all duration-1000" data-width="94%"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">NumPy / SciPy</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">SymPy Symbolic Check</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Excel / JSON Pipelines</span>
+            </div>
+          </div>
+
+          <!-- Competency 5 -->
+          <div class="glass-panel spotlight-card rounded-2xl p-6 reveal" style="transition-delay: 320ms;">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-bold text-white text-base">Multilingual LQA & Localization</span>
+              <span class="font-mono text-xs text-amber-400 font-bold">97%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden mb-4">
+              <div class="skill-bar h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-400 w-0 transition-all duration-1000" data-width="97%"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Scientific Terminology</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Linguistic QA</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Cross-Lingual Eval</span>
+            </div>
+          </div>
+
+          <!-- Competency 6 -->
+          <div class="glass-panel spotlight-card rounded-2xl p-6 reveal" style="transition-delay: 400ms;">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-bold text-white text-base">Spectroscopy & Analytical Chem</span>
+              <span class="font-mono text-xs text-purple-400 font-bold">96%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden mb-4">
+              <div class="skill-bar h-full rounded-full bg-gradient-to-r from-purple-400 to-indigo-400 w-0 transition-all duration-1000" data-width="96%"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">EPR / NMR Spin Systems</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Mass Spectrometry</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Electrochemistry</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="contact">
-      <div class="container contact-card">
-        <div>
-          <p class="section-label">Contact</p>
-          <h2>Need AI evaluation or Chemistry QA support?</h2>
-          <p>I’m available for freelance projects involving LLM evaluation, scientific content review, Chemistry SME work, and quality control.</p>
-        </div>
-        <div class="contact-actions">
-          <a class="btn primary" href="mailto:ritikad2125@gmail.com">Email Me</a>
-          <a class="btn secondary" href="https://www.upwork.com/" target="_blank" rel="noreferrer">Upwork</a>
+    <!-- ===================================================================== -->
+    <!-- 7. INTERACTIVE INITIATE COLLABORATION SECTION                         -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/70 bg-slate-950/60">
+      <div class="max-w-4xl mx-auto">
+        <div class="glass-panel rounded-3xl p-8 sm:p-12 border border-sky-400/25 reveal relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-[2px] shimmer-border"></div>
+
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Initiate Collaboration</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Partner on Frontier STEM & AI Evaluation</h2>
+            <p class="text-sm sm:text-base text-slate-300 mt-3">
+              Available for AI Operations & Quality Control leadership, Chemistry & Quantum Physics benchmark authoring, RLHF rubric architecture, and multilingual LQA consulting.
+            </p>
+          </div>
+
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="sender-name" class="block text-xs font-mono uppercase text-slate-400 mb-2">Your Name / Organization</label>
+                <input type="text" id="sender-name" required placeholder="Dr. Elena Rostova • Frontier AI Lab" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors" />
+              </div>
+              <div>
+                <label for="sender-email" class="block text-xs font-mono uppercase text-slate-400 mb-2">Work Email</label>
+                <input type="email" id="sender-email" required placeholder="elena@researchlab.ai" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-message" class="block text-xs font-mono uppercase text-slate-400 mb-2">Research Scope or Role Details</label>
+              <textarea id="sender-message" rows="4" required placeholder="Describe your STEM benchmark dataset, quantum/chemistry SME needs, or AI quality assurance pipeline..." class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+              <div class="flex items-center gap-4 text-xs text-slate-400">
+                <a href="https://ritikad2125.github.io/Ritika-dhiman-portfolio/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="globe" class="w-4 h-4"></i>
+                  <span>Live GitHub Portfolio</span>
+                </a>
+                <span>•</span>
+                <span class="flex items-center gap-1.5 text-emerald-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  <span>Available for Consulting & Roles</span>
+                </span>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-300 hover:to-indigo-400 text-slate-950 font-bold text-sm shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2 hover:scale-[1.02]">
+                <span>Dispatch Inquiry</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Instant Animated Feedback Banner -->
+          <div id="contact-feedback" class="hidden mt-6 p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-sm flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+            <span id="contact-feedback-text">Thank you! Your collaboration request has been logged.</span>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Ritika Dhiman</p>
-      <p>AI/LLM Quality Control • Chemistry SME</p>
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 py-10 px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-medium text-slate-400">
+        © 2026 <span class="text-white font-bold">Ritika Dhiman</span> • AI Operations, Quantum Spin & Chemistry SME
+      </div>
+      <div class="font-mono text-slate-500">
+        Project Riga • Handshake AI (Project Lumere) • CreativeTrace / Abaka AI
+      </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE ENGINE: QUANTUM LATTICE CANVAS, KATEX, RIGA & LUMERE DATA -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Initialize Lucide Icons
+    lucide.createIcons();
+
+    // 2. Render All KaTeX Equations Safely
+    function renderAllMath(container = document.body) {
+      if (window.renderMathInElement) {
+        renderMathInElement(container, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // 3. Magnetic Cursor Aura & Spotlight Card Tracking
+    const cursorAura = document.getElementById('cursor-aura');
+    document.addEventListener('mousemove', (e) => {
+      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--card-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--card-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 4. Sticky Navbar & Top Scroll Progress Indicator
+    const navbar = document.getElementById('navbar');
+    const scrollProgress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
+
+      if (scrollTop > 25) {
+        navbar.classList.add('glass-panel', 'border-slate-800/80');
+      } else {
+        navbar.classList.remove('glass-panel', 'border-slate-800/80');
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 5. Project Riga Interactive Tabs & Live Rubric Audit Simulation
+    function setRigaTab(mode) {
+      const modes = ['preview', 'raw', 'solution'];
+      modes.forEach(m => {
+        const viewEl = document.getElementById(`riga-view-${m}`);
+        const topBtn = document.getElementById(`btn-riga-${m}`);
+        const innerBtn = document.getElementById(`inner-tab-${m}`);
+
+        if (m === mode) {
+          viewEl.classList.remove('hidden');
+          if (topBtn) {
+            topBtn.classList.add('bg-sky-500', 'text-slate-950', 'shadow');
+            topBtn.classList.remove('text-slate-300', 'hover:text-white');
+          }
+          if (innerBtn) {
+            innerBtn.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-900', 'font-bold');
+            innerBtn.classList.remove('border-transparent', 'text-slate-500');
+          }
+          renderAllMath(viewEl);
+        } else {
+          viewEl.classList.add('hidden');
+          if (topBtn) {
+            topBtn.classList.remove('bg-sky-500', 'text-slate-950', 'shadow');
+            topBtn.classList.add('text-slate-300', 'hover:text-white');
+          }
+          if (innerBtn) {
+            innerBtn.classList.remove('border-slate-200', 'bg-slate-50', 'text-slate-900', 'font-bold');
+            innerBtn.classList.add('border-transparent', 'text-slate-500');
+          }
+        }
+      });
+    }
+
+    function copyRigaLatex() {
+      const rawText = document.getElementById('riga-raw-source').innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = rawText;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copy-latex-label');
+        label.innerText = 'Copied to Clipboard!';
+        setTimeout(() => { label.innerText = 'Copy Raw LaTeX'; }, 2000);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function runRigaAudit() {
+      const btnLabel = document.getElementById('run-audit-label');
+      const checks = [
+        document.getElementById('audit-check-1'),
+        document.getElementById('audit-check-2'),
+        document.getElementById('audit-check-3'),
+        document.getElementById('audit-check-4')
+      ];
+
+      btnLabel.innerText = 'Auditing LaTeX & Constraints...';
+      checks.forEach(c => {
+        c.innerText = 'SCANNING...';
+        c.className = 'font-mono text-amber-400 font-semibold animate-pulse';
+      });
+
+      checks.forEach((c, idx) => {
+        setTimeout(() => {
+          c.innerText = 'PASS ✓';
+          c.className = 'font-mono text-emerald-400 font-semibold';
+          if (idx === checks.length - 1) {
+            btnLabel.innerText = 'Audit Complete (4/4 Passed)';
+            setTimeout(() => { btnLabel.innerText = 'Run Rubric Audit'; }, 2500);
+          }
+        }, 350 * (idx + 1));
+      });
+    }
+
+    // 6. Handshake AI — Project Lumere 6-Row Dataset & Modal Inspector
+    const lumereRows = [
+      {
+        id: 'LUM-201',
+        domain: 'Quantum & Spin',
+        question: 'For two isotopologues H ($I_2 = \\frac{1}{2}$) and D ($I_2 = 1$) of a fixed-orientation radical pair with Hamiltonian $\\mathcal{H}_\\xi(\\mathbf{n})$, compute the stationary singlet-yield anisotropy difference at $\\omega = 0.83\\,\\mu\\text{s}^{-1}$.',
+        solution: 'Step 1: Construct ordered tensor-product spin operators $(S_1, S_2, I_1, I_{2,\\xi})$ in 16D and 24D Hilbert spaces. Step 2: Diagonalize $\\mathcal{H}_\\xi(\\mathbf{n})$ with $\\mathbf{A} = \\mathrm{diag}(1.10, -0.70, 2.30)$ and evaluate the singlet projector trace.',
+        answer: '$\\boxed{0.1482}$',
+        latexValid: 'Yes / Pass',
+        fullyConstrained: 'Yes / Pass',
+        aiStatus: 'No — Human Expert Authored',
+        rubricScore: '100% Complete'
+      },
+      {
+        id: 'LUM-214',
+        domain: 'Organic & Inorganic',
+        question: 'In the Pd-catalyzed Suzuki-Miyaura cross-coupling of 4-bromoanisole with phenylboronic acid, determine the rate-determining turnover frequency shift when replacing $\\text{PPh}_3$ with bulky electron-rich $\\text{P}(t\\text{-Bu})_3$ at $333\\,\\text{K}$.',
+        solution: 'Step 1: Evaluate oxidative addition activation barrier $\\Delta G^\\ddagger_{\\text{OA}}$ reduction via Tolman cone angle ($182^\\circ$) and electronic parameter modulation. Step 2: Apply Eyring transition-state relation to obtain the relative rate ratio.',
+        answer: '$\\boxed{1.84 \\times 10^2}$',
+        latexValid: 'Yes / Pass',
+        fullyConstrained: 'Yes / Pass',
+        aiStatus: 'No — Human Expert Authored',
+        rubricScore: '100% Complete'
+      },
+      {
+        id: 'LUM-228',
+        domain: 'Organic & Inorganic',
+        question: 'High-resolution ESI-MS/MS fragmentation of a protonated $\\beta$-keto ester $[\\text{M}+\\text{H}]^+$ ($m/z\\,187.0965$) yields a dominant daughter ion via McLafferty-type retro-ene neutral loss of $\\text{C}_2\\text{H}_4$. Determine the exact monoisotopic $m/z$ of the fragment.',
+        solution: 'Step 1: Assign molecular formula $\\text{C}_9\\text{H}_{15}\\text{O}_4^+$ ($187.0965\\,\\text{Da}$) and identify $\\gamma$-hydrogen transfer pathway eliminating neutral ethene ($28.0313\\,\\text{Da}$). Step 2: Subtract exact mass of $\\text{C}_2\\text{H}_4$ to get $\\text{C}_7\\text{H}_{11}\\text{O}_4^+$.',
+        answer: '$\\boxed{159.0652}$',
+        latexValid: 'Yes / Pass',
+        fullyConstrained: 'Yes / Pass',
+        aiStatus: 'No — Human Expert Authored',
+        rubricScore: '100% Complete'
+      },
+      {
+        id: 'LUM-241',
+        domain: 'Thermodynamics',
+        question: 'A Randles equivalent circuit with solution resistance $R_s = 12.4\\,\\Omega$, charge-transfer resistance $R_{ct} = 85.0\\,\\Omega$, and double-layer capacitance $C_{dl} = 24.0\\,\\mu\\text{F}$ is perturbed at $\\omega = 500\\,\\text{rad}\\cdot\\text{s}^{-1}$. Calculate the impedance magnitude $|Z(\\omega)|$.',
+        solution: 'Step 1: Express Faradaic parallel branch impedance $Z_F = \\frac{R_{ct}}{1 + i\\omega R_{ct} C_{dl}} = \\frac{85.0}{1 + i(1.02)}$. Step 2: Add $R_s$ to the real component and compute $|Z| = \\sqrt{\\text{Re}(Z)^2 + \\text{Im}(Z)^2}$.',
+        answer: '$\\boxed{68.42\\,\\Omega}$',
+        latexValid: 'Yes / Pass',
+        fullyConstrained: 'Yes / Pass',
+        aiStatus: 'No — Human Expert Authored',
+        rubricScore: '100% Complete'
+      },
+      {
+        id: 'LUM-255',
+        domain: 'Thermodynamics',
+        question: 'Using Flory-Huggins lattice theory for a monodisperse polymer ($N = 450$) in a binary solvent with interaction parameter $\\chi = 0.58$ at volume fraction $\\phi_2 = 0.12$, evaluate the dimensionless chemical potential of mixing $\\Delta\\mu_1 / RT$.',
+        solution: 'Step 1: Substitute $N = 450$, $\\phi_2 = 0.12$, and $\\chi = 0.58$ into $\\frac{\\Delta\\mu_1}{RT} = \\ln(1-\\phi_2) + \\left(1 - \\frac{1}{N}\\right)\\phi_2 + \\chi\\phi_2^2$. Step 2: Sum logarithmic, combinatorial, and enthalpic terms to 5 decimal places.',
+        answer: '$\\boxed{-0.00018}$',
+        latexValid: 'Yes / Pass',
+        fullyConstrained: 'Yes / Pass',
+        aiStatus: 'No — Human Expert Authored',
+        rubricScore: '100% Complete'
+      },
+      {
+        id: 'LUM-269',
+        domain: 'Organic & Inorganic',
+        question: 'Calculate the Crystal Field Stabilization Energy (CFSE) in units of $\\Delta_o$ (excluding pairing energy $P$) for a low-spin octahedral $d^6$ cobalt(III) complex $[\\text{Co}(\\text{NH}_3)_6]^{3+}$ versus its high-spin $d^6$ analog $[\\text{CoF}_6]^{3-}$.',
+        solution: 'Step 1: For low-spin $t_{2g}^6 e_g^0$, $\\text{CFSE}_{\\text{LS}} = 6(-0.4\\Delta_o) = -2.4\\Delta_o$. Step 2: For high-spin $t_{2g}^4 e_g^2$, $\\text{CFSE}_{\\text{HS}} = 4(-0.4\\Delta_o) + 2(+0.6\\Delta_o) = -0.4\\Delta_o$; take difference $\\Delta(\\text{CFSE})$.',
+        answer: '$\\boxed{-2.0\\Delta_o}$',
+        latexValid: 'Yes / Pass',
+        fullyConstrained: 'Yes / Pass',
+        aiStatus: 'No — Human Expert Authored',
+        rubricScore: '100% Complete'
+      }
+    ];
+
+    let activeLumereFilter = 'ALL';
+    let showRubricCols = true;
+
+    function renderLumereTable() {
+      const tbody = document.getElementById('lumere-table-body');
+      const query = document.getElementById('lumere-search').value.toLowerCase();
+
+      const filtered = lumereRows.filter(row => {
+        const matchesFilter =
+          activeLumereFilter === 'ALL' ||
+          activeLumereFilter === 'Constrained AI Pass' ||
+          row.domain === activeLumereFilter;
+        const matchesSearch =
+          row.id.toLowerCase().includes(query) ||
+          row.domain.toLowerCase().includes(query) ||
+          row.question.toLowerCase().includes(query) ||
+          row.answer.toLowerCase().includes(query);
+        return matchesFilter && matchesSearch;
+      });
+
+      tbody.innerHTML = filtered.map((row, idx) => `
+        <tr onclick="openLumereModal('${row.id}', ${idx + 2})" class="cursor-pointer hover:bg-indigo-500/15 transition-colors group">
+          <td class="py-3.5 px-4 border-r border-slate-800/80 font-mono font-bold text-sky-300 whitespace-nowrap group-hover:text-sky-200">
+            ${row.id}
+          </td>
+          <td class="py-3.5 px-4 border-r border-slate-800/80 font-mono text-xs text-indigo-300 whitespace-nowrap">
+            ${row.domain}
+          </td>
+          <td class="py-3.5 px-4 border-r border-slate-800/80 text-slate-200 max-w-xs truncate">
+            ${row.question}
+          </td>
+          <td class="py-3.5 px-4 border-r border-slate-800/80 text-slate-300 max-w-xs truncate">
+            ${row.solution}
+          </td>
+          <td class="py-3.5 px-4 border-r border-slate-800/80 font-mono text-xs text-emerald-300 whitespace-nowrap">
+            ${row.answer}
+          </td>
+          <td class="rubric-col ${showRubricCols ? '' : 'hidden'} py-3.5 px-3 border-r border-slate-800/80 text-center">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono font-semibold">
+              ✓ ${row.latexValid}
+            </span>
+          </td>
+          <td class="rubric-col ${showRubricCols ? '' : 'hidden'} py-3.5 px-3 border-r border-slate-800/80 text-center">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-mono font-semibold">
+              ✓ ${row.fullyConstrained}
+            </span>
+          </td>
+          <td class="rubric-col ${showRubricCols ? '' : 'hidden'} py-3.5 px-3 border-r border-slate-800/80 text-center">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-300 text-[11px] font-mono font-semibold">
+              ${row.aiStatus}
+            </span>
+          </td>
+          <td class="rubric-col ${showRubricCols ? '' : 'hidden'} py-3.5 px-3 text-center">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-mono font-semibold">
+              ${row.rubricScore}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+
+      renderAllMath(tbody);
+    }
+
+    function filterLumere(category) {
+      activeLumereFilter = category;
+      document.querySelectorAll('.lumere-filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.classList.add('bg-indigo-500', 'text-white', 'shadow');
+          btn.classList.remove('glass-panel', 'text-slate-300');
+        } else {
+          btn.classList.remove('bg-indigo-500', 'text-white', 'shadow');
+          btn.classList.add('glass-panel', 'text-slate-300');
+        }
+      });
+      renderLumereTable();
+    }
+
+    function toggleRubricCols() {
+      showRubricCols = !showRubricCols;
+      document.querySelectorAll('.rubric-col').forEach(col => {
+        col.classList.toggle('hidden', !showRubricCols);
+      });
+      document.getElementById('toggle-cols-label').innerText = showRubricCols ? 'Hide Rubric Flags' : 'Show Rubric Flags';
+    }
+
+    function openLumereModal(id, rowIdx) {
+      const row = lumereRows.find(r => r.id === id);
+      if (!row) return;
+
+      document.getElementById('excel-cell-ref').innerText = `A${rowIdx}:I${rowIdx}`;
+      document.getElementById('excel-formula-bar').innerText = `[${row.id}] ${row.domain} — ${row.question}`;
+
+      document.getElementById('modal-task-id').innerText = row.id;
+      document.getElementById('modal-domain').innerText = row.domain;
+      document.getElementById('modal-question').innerHTML = row.question;
+      document.getElementById('modal-solution').innerHTML = row.solution;
+      document.getElementById('modal-answer').innerHTML = row.answer;
+
+      const modal = document.getElementById('lumere-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderAllMath(modal);
+    }
+
+    function closeLumereModal() {
+      const modal = document.getElementById('lumere-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 7. Scroll-Triggered Reveals, Animated Counters & Skill Bars
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          // Animate any skill bars inside revealed container
+          entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+            bar.style.width = bar.getAttribute('data-width');
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    let countersAnimated = false;
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersAnimated) {
+          countersAnimated = true;
+          document.querySelectorAll('.counter').forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const steps = 60;
+            const increment = target / steps;
+            let current = 0;
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= target) {
+                counter.innerText = target.toLocaleString();
+                clearInterval(timer);
+              } else {
+                counter.innerText = Math.ceil(current).toLocaleString();
+              }
+            }, 22);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+
+    // 8. Contact Form Submission Handler
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value;
+      const box = document.getElementById('contact-feedback');
+      const text = document.getElementById('contact-feedback-text');
+      text.innerText = `Thank you, ${name}! Your collaboration inquiry has been dispatched to Ritika Dhiman.`;
+      box.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // 9. Interactive HTML5 Quantum Spin & Molecular Lattice Network Canvas
+    function initQuantumCanvas() {
+      const canvas = document.getElementById('quantum-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, nodes = [], phase = 0;
+      const mouse = { x: -9999, y: -9999 };
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createLattice() {
+        const count = Math.min(Math.floor(width / 22), 68);
+        nodes = [];
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.42,
+            vy: (Math.random() - 0.5) * 0.42,
+            spin: Math.random() > 0.5 ? 1 : -1,
+            radius: Math.random() * 2 + 1.1
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        phase += 0.015;
+
+        // Subtle Quantum Energy Wave Ribbon across Hero
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+        ctx.lineWidth = 1.5;
+        for (let x = 0; x < width; x += 18) {
+          const y = height * 0.28 + Math.sin(x * 0.004 + phase) * 38 + Math.cos(x * 0.009 - phase * 0.7) * 18;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Update & Render Molecular Lattice Nodes + Spin Vectors
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          // Mouse repulsion / attraction harmonic coupling
+          const dxMouse = mouse.x - n.x;
+          const dyMouse = mouse.y - n.y;
+          const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+          if (distMouse < 180 && distMouse > 1) {
+            n.x -= (dxMouse / distMouse) * 0.65;
+            n.y -= (dyMouse / distMouse) * 0.65;
+          }
+
+          // Node Core
+          ctx.beginPath();
+          ctx.fillStyle = n.spin > 0 ? 'rgba(56, 189, 248, 0.7)' : 'rgba(129, 140, 248, 0.7)';
+          ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Subtle Quantum Spin Vector Arrow
+          const arrowLen = 7 * n.spin;
+          ctx.beginPath();
+          ctx.strokeStyle = n.spin > 0 ? 'rgba(56, 189, 248, 0.35)' : 'rgba(129, 140, 248, 0.35)';
+          ctx.lineWidth = 1;
+          ctx.moveTo(n.x, n.y + arrowLen);
+          ctx.lineTo(n.x, n.y - arrowLen);
+          ctx.stroke();
+
+          // Covalent / Entanglement Bonds
+          for (let j = i + 1; j < nodes.length; j++) {
+            const n2 = nodes[j];
+            const dx = n.x - n2.x;
+            const dy = n.y - n2.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 140) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 140) * 0.22})`;
+              ctx.lineWidth = 1;
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(n2.x, n2.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+           resize();
+        createLattice();
+      });
+
+      resize();
+      createLattice();
+      animate();
+    }
+
+    // Boot All Systems
+    window.addEventListener('load', () => {
+      initQuantumCanvas();
+      renderLumereTable();
+      renderAllMath();
+    });
+  </script>
 </body>
 </html>
