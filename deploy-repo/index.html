@@ -1,355 +1,71 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Ritika Dhiman | AI/LLM Quality Control & Chemistry SME</title>
-<meta name="description" content="Ritika Dhiman — AI/LLM Quality Control specialist and Chemistry subject-matter expert. LLM evaluation, scientific content review, LaTeX validation, and rubric compliance." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237b8cff'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='900' text-anchor='middle' fill='%230b1020'%3ERD%3C/text%3E%3C/svg%3E" />
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="Ritika Dhiman — Generative AI builder, Chemistry subject-matter expert and LLM quality specialist. Building useful AI products at the intersection of science and technology.">
+<title>Ritika Dhiman — AI, Science & Product</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090b10;--surface:#10141d;--surface2:#151b26;--line:#252e3b;--ink:#f2f4f8;--muted:#9ba7b7;--lime:#c8f169;--violet:#a99aff;--cyan:#85d9e8;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "DM Sans",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--lime);color:#10130a}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 80% 5%,#26304a55,transparent 38%),radial-gradient(ellipse at 0% 55%,#182d2b40,transparent 34%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
+.wrap{width:min(var(--max),calc(100% - 52px));margin:auto}.mono,.eyebrow,.nav-index,.meta,.micro,.footer-note{font-family:"DM Mono",monospace}.muted{color:var(--muted)}.lime{color:var(--lime)}
+.progress{height:2px;position:fixed;top:0;left:0;width:100%;z-index:99;transform:scaleX(0);transform-origin:left;background:var(--lime)}
+header{position:sticky;top:0;z-index:50;background:#090b10d9;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.logo{font:700 22px "Space Grotesk";letter-spacing:-1.5px}.logo b{color:var(--lime)}.navlinks{display:flex;gap:30px;align-items:center}.navlinks a{font-size:12px;color:#b4becb;transition:.2s}.navlinks a:hover{color:var(--lime)}.navlinks .nav-cta{padding:9px 14px;border:1px solid #687c3f;border-radius:5px;color:var(--lime)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:8px 11px}
+.hero{padding:105px 0 95px;display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center;min-height:650px}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}.eyebrow:before{content:"";display:inline-block;width:20px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px}.hero h1{font:600 clamp(52px,7vw,88px)/.99 "Space Grotesk";letter-spacing:-.075em;margin:24px 0 25px}.hero h1 .outline{color:transparent;-webkit-text-stroke:1px #aeb8c7}.hero h1 .accent{color:var(--lime)}.hero-copy{max-width:590px;color:#aab5c3;font-size:16px;line-height:1.9}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 17px;font-size:12px;font-weight:700;border-radius:5px;transition:transform .2s,background .2s,border-color .2s}.btn:hover{transform:translateY(-3px)}.btn-primary{background:var(--lime);color:#10140a}.btn-secondary{border:1px solid #384250;color:#e4e9ef}.btn-secondary:hover{border-color:var(--lime)}
+.hero-visual{position:relative;min-height:440px;display:grid;place-items:center}.orb{position:absolute;width:min(370px,85%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#414c6b 0,#20283a 36%,#10141d 68%);border:1px solid #ffffff1c;box-shadow:inset -25px -25px 70px #07090e,0 25px 100px #0008}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #c8f16965;border-radius:50%;inset:-22px;transform:rotate(-28deg) scaleY(.38);animation:orbit 18s linear infinite}.orb:after{inset:-42px;transform:rotate(38deg) scaleY(.32);border-color:#a99aff65;animation:orbitReverse 24s linear infinite}.orb-core{position:absolute;inset:0;display:grid;place-items:center;font:600 86px "Space Grotesk";letter-spacing:-.1em;color:#e9f0db;text-shadow:0 0 50px #c8f16955}.orb-core span{color:var(--lime)}.float-card{position:absolute;background:#111722ed;animation:cardFloat 5s ease-in-out infinite}border:1px solid #ffffff20;border-radius:7px;padding:12px 15px;box-shadow:0 15px 45px #0008;backdrop-filter:blur(12px)}.float-card strong{display:block;font:500 11px "DM Mono";color:var(--lime)}.float-card small{font-size:10px;color:#9daaba}.fc1{top:42px;left:0;animation-delay:-.8s}.fc2{right:-5px;top:115px;animation-delay:-2s}.fc3{bottom:30px;left:35px;animation-delay:-3.1s}.fc4{right:8px;bottom:55px;animation-delay:-1.4s}
+.hero-foot{display:flex;gap:28px;flex-wrap:wrap;margin-top:42px;padding-top:20px;border-top:1px solid #ffffff16}.hero-foot span{font:10px "DM Mono";color:#8693a3;text-transform:uppercase;letter-spacing:.1em}
+.marquee{border-block:1px solid #ffffff16;padding:16px 0;overflow:hidden}.marquee-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;color:#a5b0bd;font:10px "DM Mono";letter-spacing:.14em;text-transform:uppercase}.marquee b{color:var(--lime);font-weight:400}.signal-strip{border-bottom:1px solid #ffffff12;padding:27px 0}.signal-grid{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr;align-items:center;gap:20px}.signal strong{font:600 29px "Space Grotesk";letter-spacing:-.06em;color:var(--lime)}.signal strong i{font-style:normal;font-size:18px}.signal small{display:block;color:#8592a2;font:9px "DM Mono";letter-spacing:.1em;text-transform:uppercase}.signal-note{justify-self:end;color:#aab5c2;font:10px "DM Mono"}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:9px;box-shadow:0 0 12px #c8f16988}
+section.section{padding:100px 0;border-bottom:1px solid #ffffff12}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:40px}.section-head h2{font:600 clamp(34px,4.8vw,54px)/1.05 "Space Grotesk";letter-spacing:-.06em;margin:13px 0 0}.section-head p{max-width:430px;margin:0;color:var(--muted);font-size:13px;line-height:1.9}.section-no{font:10px "DM Mono";color:#778596;margin-bottom:8px}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.project{background:linear-gradient(145deg,#141a24,#0e1219);border:1px solid #2b3543;border-radius:8px;overflow:hidden;transition:transform .25s,border-color .25s}.project:hover{transform:translateY(-8px);border-color:#a1c65b;box-shadow:0 22px 65px #0006}.project:hover .project-visual:after{opacity:.55}.project-visual:after{transition:opacity .35s}.project-shot-wrap{padding:0;background:#111923}.project-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}.project-shot-wrap .visual-meta{padding:19px;text-shadow:0 2px 8px #000}.project-visual{height:245px;position:relative;overflow:hidden;padding:19px;background:radial-gradient(circle at 70% 25%,#344c44,transparent 48%),#111a20}.project:nth-child(2) .project-visual{background:radial-gradient(circle at 70% 25%,#493c70,transparent 48%),#171526}.project-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#0d1118 100%)}.visual-meta{position:relative;z-index:2;display:flex;justify-content:space-between;color:#d1d9df;font:9px "DM Mono";letter-spacing:.1em}.molecule{position:absolute;z-index:1;right:15%;top:24%;width:150px;height:130px}.bond{position:absolute;width:110px;height:1px;background:#c8f16999;top:50%;left:15px;transform:rotate(32deg)}.bond.b2{transform:rotate(-33deg)}.bond.b3{transform:rotate(90deg);left:34px;width:90px}.atom{position:absolute;width:15px;height:15px;border-radius:50%;background:var(--lime);box-shadow:0 0 22px #c8f16988}.atom.a{left:12px;top:55px}.atom.b{left:66px;top:7px}.atom.c{right:8px;top:60px}.atom.d{left:70px;bottom:2px;background:var(--violet)}.atom.e{left:65px;top:57px;width:10px;height:10px;background:var(--cyan)}.mock-panel{position:absolute;z-index:2;left:19px;right:19px;bottom:0;background:#0b1018ed;border:1px solid #ffffff25;border-radius:7px 7px 0 0;padding:14px 15px 17px}.mock-top{display:flex;justify-content:space-between;color:#a8b5c4;font:9px "DM Mono"}.mock-line{height:6px;border-radius:9px;background:#35414c;width:76%;margin:11px 0 6px}.mock-line.short{width:42%;margin-top:7px}.tag{display:inline-block;padding:4px 7px;margin:6px 4px 0 0;border-radius:3px;background:#26382e;color:#d7f59d;font:8px "DM Mono"}.project:nth-child(2) .tag{background:#30294b;color:#d7c9ff}.brand-grid{position:absolute;z-index:1;right:15%;top:25%;display:grid;grid-template-columns:repeat(2,65px);gap:9px;transform:rotate(7deg)}.brand-grid span{height:62px;border:1px solid #ffffff30;border-radius:9px;background:#ffffff13;display:grid;place-items:center;color:#e5dcff;font:22px "Space Grotesk";box-shadow:0 10px 30px #0004}
+.project-info{padding:25px}.meta{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--lime)}.project h3{font:600 25px "Space Grotesk";letter-spacing:-.04em;margin:8px 0 9px}.project-info p{font-size:12px;color:#a7b2c0;line-height:1.85;margin-bottom:15px}.project-info ul{padding-left:17px;color:#c4cdd7;font-size:11px;line-height:1.9}.project-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:20px;padding-top:15px;border-top:1px solid #ffffff13}.project-links{display:flex;gap:17px}.project-links a{font-size:11px;font-weight:700;color:var(--lime)}.project-links a:hover{text-decoration:underline}.project-type{font:9px "DM Mono";color:#788798}
+.statement{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}.statement h2{font:600 clamp(34px,4.5vw,52px)/1.08 "Space Grotesk";letter-spacing:-.06em;margin:0}.statement h2 span{color:var(--lime)}.statement-copy p{font-size:14px;color:#aab5c2;line-height:1.95;margin:0 0 20px}.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:38px}.pillar{border:1px solid var(--line);background:#10151d;padding:19px;border-radius:6px}.pillar .number{font:10px "DM Mono";color:var(--lime)}.pillar h3{font:600 16px "Space Grotesk";margin:13px 0 6px}.pillar p{font-size:11px;color:var(--muted);margin:0;line-height:1.8}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}.about-grid h3{font:600 23px "Space Grotesk";margin:0 0 14px}.about-grid p{font-size:13px;color:var(--muted);line-height:1.95}.fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fact{padding:17px;border:1px solid var(--line);background:var(--surface);border-radius:6px}.fact strong{display:block;font:600 14px "Space Grotesk"}.fact span{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.timeline{max-width:850px;margin-left:8px;border-left:1px solid #566348;padding-left:29px}.role{position:relative;padding:0 0 30px}.role:before{content:"";position:absolute;left:-35px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px #c8f16918}.role time{font:10px "DM Mono";color:var(--lime)}.role h3{font:600 18px "Space Grotesk";margin:5px 0 0}.role .org{font-size:11px;color:#d0d8e0}.role p{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.8}
+.skills{display:flex;flex-wrap:wrap;gap:9px}.skills span{padding:9px 12px;border:1px solid #303b49;background:#111720;border-radius:4px;color:#c6d0dc;font:10px "DM Mono";transition:.2s}.skills span:hover{border-color:var(--lime);color:var(--lime)}
+.contact{position:relative;overflow:hidden;border:1px solid #647a42;border-radius:8px;padding:44px;background:linear-gradient(115deg,#1c281a,#111923 70%)}.contact:after{content:"↗";position:absolute;right:35px;top:-70px;font:260px "Space Grotesk";color:#c8f1690b;pointer-events:none}.contact h2{font:600 clamp(32px,4.5vw,51px)/1.05 "Space Grotesk";letter-spacing:-.06em;margin:14px 0}.contact p{max-width:560px;font-size:13px;color:#b2bdc8;line-height:1.9}.contact .actions{position:relative;z-index:1}
+footer{padding:27px 0 35px}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-note{font-size:9px;color:#7e8b9b}.socials{display:flex;gap:18px}.socials a{font-size:11px;color:#aeb9c6}.socials a:hover{color:var(--lime)}
+.reveal{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}.project-grid .project:nth-child(2){transition-delay:.12s}.pillars .pillar:nth-child(2){transition-delay:.1s}.pillars .pillar:nth-child(3){transition-delay:.2s}.skills span{opacity:0;transform:translateY(8px);animation:skillIn .45s ease forwards}.skills.visible span:nth-child(3n+1){animation-delay:.04s}.skills.visible span:nth-child(3n+2){animation-delay:.1s}.skills.visible span:nth-child(3n){animation-delay:.16s}
+@keyframes orbit{from{transform:rotate(-28deg) scaleY(.38)}to{transform:rotate(332deg) scaleY(.38)}}@keyframes orbitReverse{from{transform:rotate(38deg) scaleY(.32)}to{transform:rotate(-322deg) scaleY(.32)}}@keyframes cardFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}@keyframes skillIn{to{opacity:1;transform:translateY(0)}}@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 #c8f16955}50%{box-shadow:0 0 0 7px #c8f16900}}.eyebrow:before{animation:pulseDot 2.2s ease-in-out infinite;border-radius:10px}@media(prefers-reduced-motion:reduce){.orb:before,.orb:after,.float-card,.eyebrow:before{animation:none!important}}\n@media(max-width:850px){.hero{grid-template-columns:1fr;padding:78px 0 65px;gap:10px}.hero-visual{min-height:400px}.section-head{align-items:flex-start;flex-direction:column}.statement{grid-template-columns:1fr;gap:25px}.about-grid{grid-template-columns:1fr;gap:25px}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:20px 26px;background:#0b0e15;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}.navlinks.open{display:flex}.menu{display:block}}
+@media(max-width:600px){.signal-grid{grid-template-columns:repeat(3,1fr)}.signal-note{grid-column:1/-1;justify-self:start}.signal strong{font-size:24px}.wrap{width:calc(100% - 34px)}.hero h1{font-size:clamp(49px,14vw,70px)}.hero-visual{min-height:340px}.orb{width:260px}.orb-core{font-size:66px}.fc1{left:0;top:20px}.fc2{right:0;top:90px}.fc3{left:0;bottom:15px}.fc4{right:0;bottom:35px}.float-card{padding:9px 11px}.project-grid{grid-template-columns:1fr}.project-visual{height:220px}.pillars{grid-template-columns:1fr}.section.section{padding:72px 0}.marquee-inner{justify-content:flex-start;gap:13px 20px}.contact{padding:28px 23px}.contact:after{right:-35px;font-size:180px}.footer-row{align-items:flex-start;flex-direction:column}.fact-grid{gap:8px}.fact{padding:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-
-<!-- background -->
-<div class="bg-fx"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
-<div class="bg-grid"></div>
-
-<!-- nav -->
-<header class="nav">
-  <div class="container bar">
-    <a class="logo" href="#home">
-      <span class="mark">RD</span>
-      <span>Ritika Dhiman<small>AI QC • CHEMISTRY SME</small></span>
-    </a>
-    <nav class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Portfolio</a>
-      <a href="#education">Education</a>
-      <a class="nav-cta" href="#contact">Work With Me</a>
-    </nav>
-    <button class="burger" aria-label="Menu">☰</button>
-  </div>
-</header>
-
-<!-- hero -->
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <span class="eyebrow reveal"><span class="dot"></span> AI / LLM Quality Control • Chemistry SME</span>
-      <h1 class="reveal d1">Hi, I'm <span class="grad">Ritika Dhiman.</span></h1>
-      <div class="role reveal d2">I specialize in <span class="type"></span></div>
-      <p class="lead reveal d3">
-        I evaluate AI-generated content, review LLM outputs, and validate scientific
-        accuracy — checking LaTeX, reasoning quality, and instruction compliance, backed by
-        subject-matter expertise in Chemistry.
-      </p>
-      <div class="hero-btns reveal d4">
-        <a class="btn btn-primary" href="#projects">View Portfolio →</a>
-        <a class="btn btn-ghost" href="#contact">Work With Me</a>
-      </div>
-      <div class="hero-badges reveal d5">
-        <div class="hbadge"><b data-count="4" data-suffix="+"></b><span>Years in Chemistry & AI</span></div>
-        <div class="hbadge"><b>M.Sc.</b><span>Chemistry</span></div>
-        <div class="hbadge"><b data-count="96" data-suffix="%"></b><span>Avg QC pass rate</span></div>
-      </div>
-    </div>
-
-    <div class="reveal d3">
-      <div class="focus-card">
-        <h3>Quality-first AI evaluation</h3>
-        <p class="sub">Core focus areas</p>
-        <ul class="focus-list">
-          <li><span class="ck">✓</span> LLM response evaluation &amp; reliability review</li>
-          <li><span class="ck">✓</span> Chemistry content validation</li>
-          <li><span class="ck">✓</span> LaTeX &amp; scientific notation review</li>
-          <li><span class="ck">✓</span> Rubric and instruction compliance</li>
-          <li><span class="ck">✓</span> Error identification &amp; corrective feedback</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<div class="progress" id="progress"></div>
+<header><div class="wrap nav"><a class="logo" href="#home">ritika<b>.</b></a><nav class="navlinks" id="navlinks"><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#experience">Journey</a><a href="#toolkit">Toolkit</a><a class="nav-cta" href="#contact">Let's talk ↗</a></nav><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">Menu</button></div></header>
+<main>
+<section class="wrap hero" id="home">
+<div><div class="eyebrow">AI builder · Chemistry mind · Product thinker</div><h1>Making AI<br><span class="outline">make sense.</span><br><span class="accent">In the real world.</span></h1><p class="hero-copy">I'm Ritika Dhiman. I bring Chemistry expertise and hands-on Generative AI work together to build useful products, evaluate intelligent systems and make complex workflows simpler.</p><div class="actions"><a class="btn btn-primary" href="#work">Explore selected work <span>↘</span></a><a class="btn btn-secondary" href="https://github.com/ritikad2125" target="_blank" rel="noreferrer">GitHub profile ↗</a></div><div class="hero-foot"><span>01 / Scientific AI</span><span>02 / Multimodal systems</span><span>03 / Product building</span></div></div>
+<div class="hero-visual" aria-label="Abstract orbital graphic representing science and technology"><div class="orb"><div class="orb-core">r<span>.</span></div></div><div class="float-card fc1"><strong>DOMAIN</strong><small>Chemistry + AI</small></div><div class="float-card fc2"><strong>BUILD</strong><small>Useful by design</small></div><div class="float-card fc3"><strong>FOCUS_01</strong><small>Multimodal LLMs</small></div><div class="float-card fc4"><strong>FOCUS_02</strong><small>Quality & trust</small></div></div>
 </section>
+<div class="marquee"><div class="wrap marquee-inner"><span>Generative AI</span><b>✳</b><span>LLM Evaluation</span><b>✳</b><span>Scientific Computing</span><b>✳</b><span>Multimodal Search</span><b>✳</b><span>Chemistry</span><b>✳</b><span>Product Thinking</span></div></div>
+<section class="section" id="work"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Selected work / 01—11</div><h2>Built around real problems.</h2></div><p>From chemical procurement to social commerce discovery — I like building tools that remove friction from everyday decisions.</p></div>
+<div class="project-grid">
+<article class="project reveal"><div class="project-visual"><div class="visual-meta"><span>01 / SCIENTIFIC PROCUREMENT</span><span>AI + CHEMISTRY</span></div><div class="molecule"><i class="bond"></i><i class="bond b2"></i><i class="bond b3"></i><i class="atom a"></i><i class="atom b"></i><i class="atom c"></i><i class="atom d"></i><i class="atom e"></i></div><div class="mock-panel"><div class="mock-top"><span>CHEMICAL MATCH</span><span>SUPPLIER RESULTS</span></div><div class="mock-line"></div><div class="mock-line short"></div><span class="tag">Image search</span><span class="tag">Structure search</span><span class="tag">Price compare</span></div></div><div class="project-info"><div class="meta">Featured project · Multimodal LLM</div><h3>MyChem Buyer AI</h3><p>A multimodal chemical sourcing assistant designed to help buyers find chemicals through familiar inputs — a name, product image, handwritten structure or molecular representation — and compare supplier options.</p><ul><li>Search with text, visual and molecular inputs.</li><li>Upload chemical lists using Excel for batch workflows.</li><li>Compare supplier prices and follow buyer links.</li></ul><div class="project-bottom"><div class="project-links"><a href="https://mychem-buyer-ai.streamlit.app" target="_blank" rel="noreferrer">Live application ↗</a><a href="https://github.com/ritikad2125/Chem_buyer_llm" target="_blank" rel="noreferrer">GitHub ↗</a></div><span class="project-type">SCIENTIFIC AI</span></div></div></article>
+<article class="project reveal"><div class="project-visual"><div class="visual-meta"><span>02 / SOCIAL COMMERCE</span><span>DISCOVERY EXPERIENCE</span></div><div class="brand-grid"><span>✳</span><span>◈</span><span>✦</span><span>◌</span></div><div class="mock-panel"><div class="mock-top"><span>DISCOVER INDEPENDENT BRANDS</span><span>EXPLORE</span></div><div class="mock-line"></div><div class="mock-line short"></div><span class="tag">Brand discovery</span><span class="tag">Product browsing</span><span class="tag">Price clarity</span></div></div><div class="project-info"><div class="meta">Featured project · Product concept</div><h3>Instagram Brand Discovery</h3><p>A centralized discovery experience for Instagram-first brands and products, built around a simple customer frustration: having to DM brands again and again just to ask how much something costs.</p><ul><li>Discover independent brands in one place.</li><li>Browse products and brand information more easily.</li><li>Make pricing easier to find before sending a message.</li></ul><div class="project-bottom"><div class="project-links"><a href="https://pep-spur-23859176.figma.site" target="_blank" rel="noreferrer">Explore prototype ↗</a></div><span class="project-type">PRODUCT CONCEPT</span></div></div></article>
 
-<!-- about -->
-<section class="sec" id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-copy">
-        <div class="sec-head reveal" style="margin-bottom:24px">
-          <span class="sec-tag">About</span>
-          <h2>AI quality control backed by scientific expertise.</h2>
-        </div>
-        <p class="reveal d1">
-          I'm an AI Operations &amp; Quality Control professional with hands-on experience in
-          LLM evaluation, AI model assessment, data quality, project quality management, and
-          team coordination. Today I work on Chemistry-focused AI operations — making sure
-          model outputs are accurate, well-structured, and submission-ready.
-        </p>
-        <p class="reveal d2">
-          My Chemistry and teaching background lets me judge whether the science itself is
-          correct, logically sound, and clearly presented — not just whether the formatting
-          looks right. That combination of domain depth and QC discipline is what I bring to
-          every project.
-        </p>
-        <div class="about-stats reveal d3">
-          <div class="stat"><b data-count="248"></b><span>QC records reviewed / cycle</span></div>
-          <div class="stat"><b data-count="7"></b><span>AI QC projects supported</span></div>
-          <div class="stat"><b data-count="100" data-suffix="%"></b><span>LaTeX notation checked</span></div>
-          <div class="stat"><b>SME</b><span>Chemistry domain lead</span></div>
-        </div>
-      </div>
-      <div class="about-visual reveal d2">
-        <div class="ring">
-          <div class="core">
-            <div><span class="big">AI</span><br /><small>× CHEMISTRY</small></div>
-          </div>
-          <span class="chip-orbit c1">LLM Eval</span>
-          <span class="chip-orbit c2">LaTeX</span>
-          <span class="chip-orbit c3">Rubrics</span>
-          <span class="chip-orbit c4">QA / QC</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- skills -->
-<section class="sec" id="skills">
-  <div class="container">
-    <div class="sec-head center reveal">
-      <span class="sec-tag">Skills</span>
-      <h2>What I can help with</h2>
-      <p>Six focused services across AI evaluation and scientific quality assurance.</p>
-    </div>
-    <div class="cards">
-      <div class="card reveal d1"><div class="ico">🤖</div><h3>AI &amp; LLM Evaluation</h3><p>Model response review, factual-accuracy checks, reliability assessment, and instruction-following evaluation.</p></div>
-      <div class="card reveal d2"><div class="ico">✅</div><h3>Quality Control</h3><p>Structured QA/QC reviews, error identification, project compliance checks, and final deliverable validation.</p></div>
-      <div class="card reveal d3"><div class="ico">⚗️</div><h3>Chemistry SME</h3><p>Technical review of chemistry questions, solutions, mechanisms, calculations, nomenclature, and explanations.</p></div>
-      <div class="card reveal d1"><div class="ico">∑</div><h3>LaTeX Validation</h3><p>Scientific notation, equation formatting, syntax checks, structural consistency, and presentation review.</p></div>
-      <div class="card reveal d2"><div class="ico">📊</div><h3>Data &amp; Content Review</h3><p>Data validation, content review, structured evaluation, rubric compliance, and quality reporting.</p></div>
-      <div class="card reveal d3"><div class="ico">🔁</div><h3>Feedback &amp; Improvement</h3><p>Actionable reviewer feedback, recurring-issue analysis, workflow improvement, and consistency monitoring.</p></div>
-    </div>
-    <div class="tags reveal d4">
-      <span class="tag">LLM Evaluation</span><span class="tag">AI Model Evaluation</span>
-      <span class="tag">Quality Assurance</span><span class="tag">Quality Control</span>
-      <span class="tag">Data Validation</span><span class="tag">LaTeX</span>
-      <span class="tag">Chemistry</span><span class="tag">Content Review</span>
-      <span class="tag">Error Analysis</span><span class="tag">Instruction Compliance</span>
-      <span class="tag">Rubric Evaluation</span><span class="tag">AI Operations</span>
-    </div>
-  </div>
-</section>
-
-<!-- experience -->
-<section class="sec" id="experience">
-  <div class="container">
-    <div class="sec-head center reveal">
-      <span class="sec-tag">Experience</span>
-      <h2>Professional background</h2>
-    </div>
-    <div class="timeline">
-      <div class="tl-item reveal">
-        <div class="tl-date">Feb 2026 — Present</div>
-        <h3>Senior Associate — AI Operations &amp; Quality Control</h3>
-        <div class="co">Innodata <span class="loc">· Noida</span></div>
-        <p>Quality controller for Chemistry-focused AI projects. Review LLM outputs, validate
-          accuracy and instruction adherence, check LaTeX and scientific formatting, give
-          corrective feedback, and support process improvement.</p>
-        <div class="tl-tags"><span>LLM Evaluation</span><span>QC</span><span>LaTeX</span><span>Chemistry</span></div>
-      </div>
-      <div class="tl-item reveal d1">
-        <div class="tl-date">Jun 2025 — Jan 2026</div>
-        <h3>Chemistry Faculty</h3>
-        <div class="co">Interflux Academy <span class="loc">· Gurugram</span></div>
-        <p>Developed lesson plans, assessments, and instructional materials; ran performance
-          reviews and designed corrective learning strategies.</p>
-      </div>
-      <div class="tl-item reveal d2">
-        <div class="tl-date">Mar 2024 — Jun 2025</div>
-        <h3>Chemistry Faculty</h3>
-        <div class="co">Pathfinders</div>
-        <p>Delivered Chemistry instruction, designed structured explanations, monitored
-          performance, and gave targeted feedback.</p>
-      </div>
-      <div class="tl-item reveal d3">
-        <div class="tl-date">Jan 2023 — Feb 2024</div>
-        <h3>Chemistry Faculty</h3>
-        <div class="co">Unacademy <span class="loc">· Remote</span></div>
-        <p>Delivered online Chemistry instruction for IIT-JEE and NEET learners; supported
-          digital assessment and performance evaluation.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- featured project: Lumère -->
-<section class="sec" id="projects">
-  <div class="container">
-    <div class="sec-head center reveal">
-      <span class="sec-tag">Portfolio</span>
-      <h2>Selected AI Quality Projects &amp; Sample Work</h2>
-      <p>A look at the kind of evaluation, authoring, and QC interfaces I work in day to day.</p>
-    </div>
-
-    <div class="feature reveal d1">
-      <div class="feature-top">
-        <div class="feature-copy">
-          <span class="pill">Handshake AI · Lumère</span>
-          <h3>Lumère — Advanced Problem Authoring &amp; Review</h3>
-          <div class="tagline">Graduate-level Chemistry &amp; Physics problem submission for AI evaluation</div>
-          <p>
-            Authoring and quality-reviewing self-contained, fully-constrained scientific
-            problems — complete with step-by-step solutions, boxed final answers, and strict
-            LaTeX. Each submission is checked against a rubric before it enters the AI
-            evaluation set.
-          </p>
-          <ul class="feature-list">
-            <li>Self-contained problem prompts with explicit operator definitions</li>
-            <li>Step-by-step solutions that make a substantial advance each step</li>
-            <li>LaTeX-validated notation and <code>\boxed{}</code> final answers</li>
-            <li>Rubric checks: LaTeX, fully-constrained, AI-generated, submission-ready</li>
-          </ul>
-        </div>
-        <div class="feature-shot">
-          <img src="assets/lumere-problem.png" alt="Lumère problem submission interface showing a radical-pair Hamiltonian problem" data-zoom />
-        </div>
-      </div>
-      <div class="shot-strip">
-        <figure data-zoom>
-          <img src="assets/lumere-problem.png" alt="Problem prompt in the Write tab" />
-          <figcaption><b>Problem (Write)</b>Authoring the prompt with LaTeX operators.</figcaption>
-        </figure>
-        <figure data-zoom>
-          <img src="assets/lumere-preview.png" alt="Rendered LaTeX preview of the problem" />
-          <figcaption><b>LaTeX Preview</b>Rendered equations and parameters verified.</figcaption>
-        </figure>
-        <figure data-zoom>
-          <img src="assets/lumere-solution.png" alt="Step-by-step solution editor with boxed final answer" />
-          <figcaption><b>Step-by-step Solution</b>Each step advances to a boxed answer.</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <!-- spreadsheet mockups + project cards -->
-    <div class="gallery" style="margin-top:40px">
-      <div class="gcard reveal d1">
-        <div class="thumb" data-zoom><img src="assets/mockup-qc-tracker.svg" alt="Chemistry AI QC tracker spreadsheet" /><span class="zoom">⤢</span></div>
-        <div class="body">
-          <span class="label">Innodata · Quality Control</span>
-          <h3>Multi-Model Retro QC Tracker</h3>
-          <p>Structured QC review of AI outputs — accuracy, completeness, LaTeX/notation checks, formatting validation, and requirement adherence, logged per record.</p>
-          <div class="mini"><span>Retrospective QC</span><span>LaTeX review</span><span>Error feedback</span></div>
-        </div>
-      </div>
-      <div class="gcard reveal d2">
-        <div class="thumb" data-zoom><img src="assets/mockup-rubric.svg" alt="Rubric compliance review spreadsheet with summary panel" /><span class="zoom">⤢</span></div>
-        <div class="body">
-          <span class="label">AI Evaluation · Rubric QA</span>
-          <h3>Rubric Compliance Review</h3>
-          <p>Per-item scoring against a rubric: self-contained, LaTeX valid, fully-constrained, and boxed answer — with pass / partial / rework roll-up and reviewer sign-off.</p>
-          <div class="mini"><span>Rubric scoring</span><span>Compliance %</span><span>Sign-off</span></div>
-        </div>
-      </div>
-      <div class="gcard reveal d3">
-        <div class="thumb" data-zoom><img src="assets/lumere-preview.png" alt="Lumère LaTeX preview" /><span class="zoom">⤢</span></div>
-        <div class="body">
-          <span class="label">Scientific QA</span>
-          <h3>LaTeX &amp; Chemistry Validation</h3>
-          <p>Review of equations and Chemistry content for notation, syntax, units, formatting consistency, and technical correctness before delivery.</p>
-          <div class="mini"><span>LaTeX correction</span><span>Notation</span><span>Content validation</span></div>
-        </div>
-      </div>
-      <div class="gcard reveal d1">
-        <div class="body" style="padding-top:26px">
-          <span class="label">Innodata · Chemistry QC</span>
-          <h3>OTS Chemistry</h3>
-          <p>Chemistry-focused quality review of AI deliverables for accuracy, consistency, completeness, instruction compliance, and submission readiness.</p>
-          <div class="mini"><span>Content validation</span><span>Instruction compliance</span><span>Final review</span></div>
-        </div>
-      </div>
-      <div class="gcard reveal d2">
-        <div class="body" style="padding-top:26px">
-          <span class="label">Innodata · Planned QC Support</span>
-          <h3>Project Riga</h3>
-          <p>Planned QC and delivery support: structured review, accuracy checks, completeness verification, LaTeX validation, and instruction compliance.</p>
-          <div class="mini"><span>Structured evaluation</span><span>Compliance checks</span><span>Delivery support</span></div>
-        </div>
-      </div>
-      <div class="gcard reveal d3">
-        <div class="body" style="padding-top:26px">
-          <span class="label">AI Training</span>
-          <h3>Benchmark Question Design</h3>
-          <p>Creating and reviewing self-contained Chemistry questions for evaluating AI reasoning — validated solutions, final answers, difficulty labels, consistent formatting.</p>
-          <div class="mini"><span>Question design</span><span>Answer validation</span><span>Difficulty calibration</span></div>
-        </div>
-      </div>
-    </div>
-
-    <p class="disclaimer reveal">
-      Project names reflect my Innodata and Handshake&nbsp;AI experience. Descriptions and
-      sample interfaces are illustrative and high-level — they do not disclose confidential
-      client data, internal rubrics, datasets, or proprietary workflows.
-    </p>
-  </div>
-</section>
-
-<!-- education + why -->
-<section class="sec">
-  <div class="container two-col">
-    <div id="education">
-      <div class="sec-head reveal"><span class="sec-tag">Education</span><h2>Academic foundation</h2></div>
-      <div class="edu-item reveal d1">
-        <span class="cap">🎓</span>
-        <div><h3>Master of Science in Chemistry</h3><span>Himachal Pradesh University · 2022</span></div>
-      </div>
-      <div class="edu-item reveal d2">
-        <span class="cap">🧪</span>
-        <div><h3>Bachelor of Science in Chemistry</h3><span>Himachal Pradesh University · 2016</span></div>
-      </div>
-    </div>
-    <div>
-      <div class="sec-head reveal"><span class="sec-tag">Why work with me</span><h2>Scientific accuracy meets AI quality.</h2></div>
-      <div class="why-item reveal d1"><div class="why-num">01</div><div><h3>Detail-focused review</h3><p>I check accuracy, structure, notation, and compliance — not just surface formatting.</p></div></div>
-      <div class="why-item reveal d2"><div class="why-num">02</div><div><h3>Chemistry expertise</h3><p>An M.Sc. background used to validate that the science is genuinely correct.</p></div></div>
-      <div class="why-item reveal d3"><div class="why-num">03</div><div><h3>AI quality mindset</h3><p>I review LLM outputs, identify failure modes, and give actionable feedback.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- contact -->
-<section class="sec" id="contact">
-  <div class="container">
-    <div class="contact-card reveal">
-      <span class="sec-tag">Contact</span>
-      <h2>Need AI evaluation or Chemistry QA support?</h2>
-      <p>I'm available for freelance projects in LLM evaluation, scientific content review,
-        Chemistry SME work, and quality control.</p>
-      <div class="contact-btns">
-        <a class="btn btn-primary" href="mailto:ritikad2125@gmail.com">✉ Email Me</a>
-        <a class="btn btn-ghost" href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container in">
-    <a class="logo" href="#home"><span class="mark">RD</span><span>Ritika Dhiman</span></a>
-    <small>© <span id="year"></span> Ritika Dhiman · AI/LLM Quality Control • Chemistry SME</small>
-  </div>
-</footer>
-
-<!-- lightbox -->
-<div class="lightbox" id="lightbox">
-  <button class="close" aria-label="Close">×</button>
-  <img src="" alt="" />
-</div>
-
-<script src="app.js"></script>
-</body>
-</html>
+<article class="project reveal"><div class="project-visual project-shot-wrap"><img class="project-shot" src="assets/lumere-problem.png" alt="Lumère scientific problem authoring interface"><div class="visual-meta"><span>03 / SCIENTIFIC AUTHORING</span><span>HANDSHAKE AI</span></div></div><div class="project-info"><div class="meta">Chemistry &amp; Physics · Problem authoring</div><h3>Project Lumière</h3><p>Graduate-level scientific problem authoring and review: self-contained prompts, fully constrained questions, step-by-step solutions, rendered LaTeX and rubric-based submission checks.</p><ul><li>Authoring scientific prompts with explicit definitions.</li><li>Validating solutions, notation and boxed final answers.</li><li>Reviewing readiness against structured quality criteria.</li></ul><div class="project-bottom"><div class="project-links"><a href="https://github.com/ritikad2125/my-portfolio" target="_blank" rel="noreferrer">Portfolio archive ↗</a></div><span class="project-type">SCIENTIFIC QA</span></div></div></article>
+<article class="project reveal"><div class="project-visual"><div class="visual-meta"><span>04 / AI EVALUATION</span><span>HANDSHAKE AI</span></div><div class="molecule"><i class="bond"></i><i class="bond b2"></i><i class="bond b3"></i><i class="atom a"></i><i class="atom b"></i><i class="atom c"></i><i class="atom d"></i><i class="atom e"></i></div><div class="mock-panel"><div class="mock-top"><span>PROBLEM REVIEW</span><span>QUALITY CHECK</span></div><div class="mock-line"></div><div class="mock-line short"></div><span class="tag">Prompt quality</span><span class="tag">Solution review</span><span class="tag">Rubric checks</span></div></div><div class="project-info"><div class="meta">Scientific AI · Evaluation workflow</div><h3>Handshake AI</h3><p>Scientific problem authoring and quality-review work supporting AI evaluation, with an emphasis on clear prompts, rigorous solutions, LaTeX correctness and submission standards.</p><ul><li>Reviewing Chemistry and Physics problem submissions.</li><li>Checking reasoning, completeness and mathematical notation.</li><li>Applying rubric criteria before evaluation-set submission.</li></ul><div class="project-bottom"><span class="project-type">AI EVALUATION</span></div></div></article>
+<article class="project reveal"><div class="project-visual project-shot-wrap"><img class="project-shot" src="assets/mockup-qc-tracker.svg" alt="Multi-model retrospective quality control tracker"><div class="visual-meta"><span>05 / RETROSPECTIVE QC</span><span>TRACKER</span></div></div><div class="project-info"><div class="meta">AI Operations · Quality control</div><h3>Retro Project — Multi-Model QC Tracker</h3><p>A structured retrospective review tracker for AI outputs, recording accuracy, completeness, LaTeX and notation checks, formatting validation and requirement adherence per record.</p><ul><li>Consistent record-by-record review.</li><li>Clear issue logging and corrective feedback.</li><li>Quality visibility across model outputs.</li></ul><div class="project-bottom"><span class="project-type">RETROSPECTIVE QC</span></div></div></article>
+<article class="project reveal"><div class="project-visual"><div class="visual-meta"><span>06 / MULTIMODAL AI</span><span>CHEMISTRY</span></div><div class="brand-grid"><span>⌬</span><span>◉</span><span>∿</span><span>✳</span></div><div class="mock-panel"><div class="mock-top"><span>INPUT REVIEW</span><span>OUTPUT VALIDATION</span></div><div class="mock-line"></div><div class="mock-line short"></div><span class="tag">Text + image</span><span class="tag">Chemical notation</span><span class="tag">Accuracy</span></div></div><div class="project-info"><div class="meta">Multimodal deliverables · Scientific QA</div><h3>Multimodal Project</h3><p>Quality review of Chemistry-focused AI deliverables involving varied input and output formats, checking scientific accuracy, chemical notation, LaTeX, completeness and instruction compliance.</p><ul><li>Reviewing multimodal AI outputs in scientific context.</li><li>Checking consistency between content and notation.</li><li>Providing actionable quality feedback.</li></ul><div class="project-bottom"><span class="project-type">MULTIMODAL AI</span></div></div></article>
+<article class="project reveal"><div class="project-visual"><div class="visual-meta"><span>07 / PROJECT DELIVERY</span><span>PROJECT RIGA</span></div><div class="mock-panel"><div class="mock-top"><span>QC DELIVERY REVIEW</span><span>RIGA</span></div><div class="mock-line"></div><div class="mock-line short"></div><span class="tag">Accuracy checks</span><span class="tag">Completeness</span><span class="tag">Compliance</span></div></div><div class="project-info"><div class="meta">Innodata · Planned QC support</div><h3>Project Riga</h3><p>Planned quality-control and delivery support covering structured review, accuracy checks, completeness verification, LaTeX validation and instruction compliance.</p><ul><li>Structured evaluation and requirement checks.</li><li>Accuracy and completeness review.</li><li>Delivery-readiness support.</li></ul><div class="project-bottom"><span class="project-type">QUALITY CONTROL</span></div></div></article>
+<article class="project reveal"><div class="project-visual project-shot-wrap"><img class="project-shot" src="assets/mockup-rubric.svg" alt="Rubric compliance review spreadsheet"><div class="visual-meta"><span>07 / RUBRIC QA</span><span>COMPLIANCE</span></div></div><div class="project-info"><div class="meta">AI Evaluation · Rubric review</div><h3>Rubric Compliance Review</h3><p>Per-item scoring against structured requirements such as self-contained prompts, valid LaTeX, fully constrained questions and boxed answers, with reviewer sign-off.</p><ul><li>Pass, partial and rework outcomes.</li><li>Compliance roll-up and reviewer checks.</li><li>Consistent review criteria.</li></ul><div class="project-bottom"><span class="project-type">RUBRIC QA</span></div></div></article>
+<article class="project reveal"><div class="project-visual"><div class="visual-meta"><span>08 / CHEMISTRY SME</span><span>CONTENT QA</span></div><div class="molecule"><i class="bond"></i><i class="bond b2"></i><i class="bond b3"></i><i class="atom a"></i><i class="atom b"></i><i class="atom c"></i><i class="atom d"></i><i class="atom e"></i></div><div class="mock-panel"><div class="mock-top"><span>CHEMISTRY REVIEW</span><span>FINAL QA</span></div><div class="mock-line"></div><div class="mock-line short"></div><span class="tag">Scientific accuracy</span><span class="tag">Notation</span><span class="tag">Completeness</span></div></div><div class="project-info"><div class="meta">Innodata · Chemistry QC</div><h3>OTS Chemistry</h3><p>Chemistry-focused quality review of AI deliverables for technical accuracy, consistency, completeness, instruction compliance and submission readiness.</p><div class="project-bottom"><span class="project-type">CHEMISTRY QA</span></div></div></article>
+<article class="project reveal"><div class="project-visual"><div class="visual-meta"><span>09 / AI TRAINING</span><span>QUESTION DESIGN</span></div><div class="mock-panel"><div class="mock-top"><span>BENCHMARK ITEM</span><span>VALIDATED</span></div><div class="mock-line"></div><div class="mock-line short"></div><span class="tag">Question design</span><span class="tag">Answer validation</span><span class="tag">Difficulty</span></div></div><div class="project-info"><div class="meta">Scientific AI · Benchmark design</div><h3>Benchmark Question Design</h3><p>Creating and reviewing self-contained Chemistry questions for evaluating AI reasoning, supported by validated solutions, final answers, difficulty labels and consistent formatting.</p><div class="project-bottom"><span class="project-type">AI BENCHMARKING</span></div></div></article>
+<article class="project reveal"><div class="project-visual"><div class="visual-meta"><span>10 / CHEMICAL SAFETY</span><span>RAG ASSISTANT</span></div><div class="mock-panel"><div class="mock-top"><span>SAFETY DATA SHEET</span><span>ASK A QUESTION</span></div><div class="mock-line"></div><div class="mock-line short"></div><span class="tag">Document Q&amp;A</span><span class="tag">Retrieval</span><span class="tag">Chemistry</span></div></div><div class="project-info"><div class="meta">Generative AI · Document assistant</div><h3>Chemical SDS Q&amp;A Assistant</h3><p>A question-answering assistant for Chemical Safety Data Sheets, helping users retrieve relevant safety information from technical documents.</p><div class="project-bottom"><div class="project-links"><a href="https://github.com/ritikad2125/chemical-sds-qa-assistant" target="_blank" rel="noreferrer">GitHub ↗</a></div><span class="project-type">RAG APPLICATION</span></div></div></article>
+</div></div></section>
+<section class="section" id="approach"><div class="wrap"><div class="statement reveal"><h2>Good technology starts with <span>the right problem.</span></h2><div class="statement-copy"><p>I enjoy the space where deep subject knowledge meets emerging technology. My approach is to understand the domain, question the output and build around what people actually need.</p><p>Whether I'm evaluating an AI response or shaping a new product, I care about clarity, usefulness and getting the details right.</p></div></div><div class="pillars"><article class="pillar reveal"><div class="number">01 / DOMAIN FIRST</div><h3>Scientific understanding</h3><p>Bring Chemistry knowledge to scientific content, structures, notation and context.</p></article><article class="pillar reveal"><div class="number">02 / QUALITY ALWAYS</div><h3>Reliable AI</h3><p>Evaluate outputs for correctness, consistency, instruction-following and clarity.</p></article><article class="pillar reveal"><div class="number">03 / BUILD TO HELP</div><h3>Practical products</h3><p>Turn real user problems into accessible workflows and thoughtful experiences.</p></article></div></div></section>
+<section class="section" id="about"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">A little about me</div><h2>Science is my starting point.</h2></div></div><div class="about-grid"><div class="reveal"><h3>Curious by nature. Practical by design.</h3><p>I'm Ritika Dhiman, a Chemistry postgraduate and Generative AI builder. My work brings together Chemistry subject-matter expertise, AI operations and quality control, and hands-on development with Python-based AI tools.</p><p>My earlier experience teaching Chemistry for competitive-exam preparation shaped how I explain complex ideas, examine reasoning and keep the learner or end user in mind.</p></div><div class="fact-grid reveal"><div class="fact"><strong>M.Sc. Chemistry</strong><span>Himachal Pradesh University · 2022</span></div><div class="fact"><strong>AI Operations & QC</strong><span>LLM and scientific content evaluation</span></div><div class="fact"><strong>Multimodal AI</strong><span>Text, images and molecular inputs</span></div><div class="fact"><strong>Product development</strong><span>From problem framing to prototypes</span></div></div></div></div></section>
+<section class="section" id="experience"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Experience & learning</div><h2>The journey so far.</h2></div></div><div class="timeline"><article class="role reveal"><time>FEB 2026 — PRESENT</time><h3>Senior Associate — AI Operations & Quality Control</h3><div class="org">Innodata</div><p>Quality control and evaluation of Chemistry-related AI/LLM outputs, multimodal deliverables, LaTeX and chemical notation, and instruction-compliance rubrics.</p></article><article class="role reveal"><time>2023 — JAN 2026</time><h3>Chemistry Faculty</h3><div class="org">Unacademy · Pathfinders · Interflux Academy</div><p>Taught Chemistry for competitive-exam preparation, translating complex concepts into structured, understandable lessons.</p></article><article class="role reveal"><time>2022</time><h3>M.Sc. Chemistry</h3><div class="org">Himachal Pradesh University</div><p>Postgraduate study building deeper subject knowledge across Chemistry.</p></article></div></div></section>
+<section class="section" id="toolkit"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Tools & technologies</div><h2>The working toolkit.</h2></div><p>A growing set of tools across AI application development, scientific data workflows and model evaluation.</p></div><div class="skills reveal"><span>Python</span><span>FastAPI</span><span>Streamlit</span><span>Google Gemini API</span><span>RAG</span><span>Qdrant</span><span>Pydantic</span><span>Pandas</span><span>OpenPyXL</span><span>PubChem PUG-REST</span><span>LaTeX</span><span>Git & GitHub</span><span>Multimodal AI</span><span>LLM Evaluation</span><span>Scientific QA</span></div></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="contact reveal"><div class="eyebrow">Have a good problem to solve?</div><h2>Let's make something<br>meaningful.</h2><p>I'm interested in AI product development, scientific AI, LLM evaluation and opportunities where domain knowledge can make technology more reliable and useful.</p><div class="actions"><a class="btn btn-primary" href="mailto:ritikad2125@gmail.com">Start a conversation ↗</a><a class="btn btn-secondary" href="https://github.com/ritikad2125" target="_blank" rel="noreferrer">Explore GitHub ↗</a></div></div></div></section>
+</main>
+<footer><div class="wrap footer-row"><div class="footer-note">© <span id="year"></span> Ritika Dhiman · Built with curiosity.</div><div class="socials"><a href="https://github.com/ritikad2125" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://instagram.com/__ritika__2125" target="_blank" rel="noreferrer">Instagram ↗</a><a href="mailto:ritikad2125@gmail.com">Email ↗</a></div></div></footer>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')}));const progress=document.getElementById('progress');window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max>0?scrollY/max:0)+')'},{passive:true});function countUp(el){const target=Number(el.dataset.count)||0;const start=performance.now();const duration=1100;function tick(now){const p=Math.min((now-start)/duration,1);el.textContent=String(Math.round(target*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');e.target.querySelectorAll('.count').forEach(countUp);observer.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('visible');el.querySelectorAll('.count').forEach(countUp)})}document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
